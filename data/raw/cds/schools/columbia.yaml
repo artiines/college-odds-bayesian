@@ -29,28 +29,28 @@ cycles:
     gpa_basis_note: "C11/C12 not directly verified from 2023-24 PDF excerpt due to HTTP 403 on opir.columbia.edu."
     test_policy: optional
     c7:
-      rigor: very_important
-      class_rank: very_important
-      gpa: very_important
-      test_scores: considered
-      essay: very_important
-      recommendations: very_important
-      interview: not_considered
-      extracurriculars: very_important
-      talent: important
-      character: very_important
-      first_gen: considered
-      alumni: considered
-      geographic_residence: considered
-      state_residency: not_considered
-      religious_affiliation: not_considered
-      volunteer: considered
-      work_experience: considered
-      demonstrated_interest: not_considered
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
     source_url: "https://opir.columbia.edu/cds"
     source_type: official_cds_search_excerpt
     verified_date: "2026-12-28"
-    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering (excludes General Studies) and were cross-checked via search excerpts of Columbia's official 2023-24 CDS PDF and Columbia Spectator coverage. C7 aligned with verified 2025-26 Columbia CDS ratings. SAT/ACT p50 and residency counts left null as not directly verified in excerpt."
+    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering (excludes General Studies) and were cross-checked via search excerpts of Columbia's official 2023-24 CDS PDF and Columbia Spectator coverage. SAT/ACT p50, residency counts, and C7 left null/unknown as not directly verified for 2023-24."
 
   - slug: columbia
     cycle_year: "2024-25"
@@ -81,28 +81,28 @@ cycles:
     gpa_basis_note: "C11/C12 not directly verified for 2024-25 cycle due to HTTP 403 on opir.columbia.edu."
     test_policy: optional
     c7:
-      rigor: very_important
-      class_rank: very_important
-      gpa: very_important
-      test_scores: considered
-      essay: very_important
-      recommendations: very_important
-      interview: not_considered
-      extracurriculars: very_important
-      talent: important
-      character: very_important
-      first_gen: considered
-      alumni: considered
-      geographic_residence: considered
-      state_residency: not_considered
-      religious_affiliation: not_considered
-      volunteer: considered
-      work_experience: considered
-      demonstrated_interest: not_considered
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
     source_url: "https://opir.columbia.edu/cds"
     source_type: official_cds_search_excerpt
     verified_date: "2026-12-28"
-    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering and were cross-checked via search excerpts of Columbia's 2024-25 CDS PDF (matches College Scorecard ADM_RATE=0.0399 closely vs 2325/60247=0.0386). ACT p50, residency counts, and C11 left null."
+    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering and were cross-checked via search excerpts of Columbia's 2024-25 CDS PDF (matches College Scorecard ADM_RATE=0.0399 closely vs 2325/60247=0.0386). ACT p50, residency counts, C11, and C7 left null/unknown as not directly verified for 2024-25."
 
   - slug: columbia
     cycle_year: "2025-26"

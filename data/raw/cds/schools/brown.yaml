@@ -29,28 +29,28 @@ cycles:
     gpa_basis_note: "Brown explicitly states in CDS C11/C12: 'Brown does not collect GPA.'"
     test_policy: optional
     c7:
-      rigor: very_important
-      class_rank: very_important
-      gpa: very_important
-      test_scores: very_important
-      essay: very_important
-      recommendations: very_important
-      interview: not_considered
-      extracurriculars: important
-      talent: very_important
-      character: very_important
-      first_gen: considered
-      alumni: considered
-      geographic_residence: considered
-      state_residency: considered
-      religious_affiliation: not_considered
-      volunteer: considered
-      work_experience: considered
-      demonstrated_interest: not_considered
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
     source_url: "https://oir.brown.edu/institutional-data/common-data-set"
     source_type: official_cds_portal_summary
     verified_date: "2026-12-28"
-    notes: "Brown Tableau portal defaults to latest year (2025-26) on stateless PDF/CSV export; 2023-24 C1/C21/C9 figures verified via search excerpts of Brown 2023-24 CDS. SAT/ACT p50 and residency counts left null as not directly verified in excerpt. C7 aligned with Brown 2025-26 Tableau CDS."
+    notes: "Brown Tableau portal defaults to latest year (2025-26) on stateless PDF/CSV export; 2023-24 C1/C21/C9 figures verified via search excerpts of Brown 2023-24 CDS. SAT/ACT p50, residency counts, and C7 left null/unknown as not directly verified from primary 2023-24 PDF export."
 
   - slug: brown
     cycle_year: "2024-25"
@@ -81,28 +81,28 @@ cycles:
     gpa_basis_note: "Brown explicitly states in CDS C11/C12: 'Brown does not collect GPA.'"
     test_policy: optional
     c7:
-      rigor: very_important
-      class_rank: very_important
-      gpa: very_important
-      test_scores: very_important
-      essay: very_important
-      recommendations: very_important
-      interview: not_considered
-      extracurriculars: important
-      talent: very_important
-      character: very_important
-      first_gen: considered
-      alumni: considered
-      geographic_residence: considered
-      state_residency: considered
-      religious_affiliation: not_considered
-      volunteer: considered
-      work_experience: considered
-      demonstrated_interest: not_considered
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
     source_url: "https://oir.brown.edu/institutional-data/common-data-set"
     source_type: official_cds_portal_summary
     verified_date: "2026-12-28"
-    notes: "Final test-optional entering class (Fall 2024). Figures verified via search excerpts of Brown 2024-25 CDS; SAT/ACT p50 and residency counts left null as not directly verified from primary PDF export."
+    notes: "Final test-optional entering class (Fall 2024). Figures verified via search excerpts of Brown 2024-25 CDS; SAT/ACT p50, residency counts, and C7 left null/unknown as not directly verified from primary 2024-25 PDF export."
 
   - slug: brown
     cycle_year: "2025-26"

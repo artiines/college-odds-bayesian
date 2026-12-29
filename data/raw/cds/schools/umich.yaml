@@ -159,4 +159,4 @@ cycles:
     source_url: "https://obp.umich.edu/campus-statistics/common-data-set/"
     source_type: official_cds_search_excerpt
     verified_date: "2026-12-28"
-    notes: "obp.umich.edu returned HTTP 403 to automated HTTP fetch; core C1/C9/C12 figures verified via search excerpts of UMich 2025-26 CDS. Offers non-restrictive EA (omits counts in CDS C22 -> pooled_unreported). Registry marks offers_ed=true reflecting UMich's new binding ED plan starting Fall 2026 entry (2026-27 cycle, Nov 1 deadline); ed1 counts are null for 2023-26."
+    notes: "obp.umich.edu returned HTTP 403 to automated HTTP fetch; core C1/C9/C12 figures verified via search excerpts of UMich 2025-26 CDS. Offers non-restrictive EA (omits counts in CDS C22 -> pooled_unreported). Registry sets offers_ed=false for the historical 2023-26 cohort; UMich announced a new binding ED plan beginning Fall 2026 entry (2026-27 cycle, Nov 1 deadline), so ed1 counts are null for 2023-26."

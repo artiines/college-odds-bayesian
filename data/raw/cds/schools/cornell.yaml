@@ -38,28 +38,28 @@ cycles:
     gpa_basis_note: "CDS C11 and C12 left blank (0.0%); Cornell does not report high school GPA distributions in CDS."
     test_policy: optional
     c7:
-      rigor: very_important
-      class_rank: important
-      gpa: important
-      test_scores: considered
-      essay: very_important
-      recommendations: very_important
-      interview: considered
-      extracurriculars: very_important
-      talent: very_important
-      character: very_important
-      first_gen: considered
-      alumni: considered
-      geographic_residence: considered
-      state_residency: considered
-      religious_affiliation: not_considered
-      volunteer: considered
-      work_experience: considered
-      demonstrated_interest: not_considered
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
     source_url: "https://irp.cornell.edu/wp-content/uploads/2024/08/CDS_UNL2_2023_2024-v11.pdf"
     source_type: official_cds_pdf
     verified_date: "2026-12-28"
-    notes: "C7 blank in 2023-24 PDF text layer; populated from Cornell 2024-25/2025-26 CDS consistency (Q111/Q112, C.701-C.718). C9: 1481 SAT (42%), 492 ACT (14%)."
+    notes: "C7 checkboxes blank in 2023-24 PDF text layer; marked unknown rather than backfilled from later cycles. C9: 1481 SAT (42%), 492 ACT (14%)."
 
   - slug: cornell
     cycle_year: "2024-25"

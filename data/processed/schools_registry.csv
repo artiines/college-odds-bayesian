@@ -10,7 +10,7 @@ nyu,New York University,193900,NY,private,test_optional_ed_private,True,False,Fa
 uc-berkeley,"University of California, Berkeley",110635,CA,public,test_blind_uc,False,False,False,blind
 ucla,"University of California, Los Angeles",110662,CA,public,test_blind_uc,False,False,False,blind
 uc-san-diego,"University of California, San Diego",110680,CA,public,test_blind_uc,False,False,False,blind
-umich,University of Michigan-Ann Arbor,170976,MI,public,public_flagship,True,True,False,optional
+umich,University of Michigan-Ann Arbor,170976,MI,public,public_flagship,False,True,False,optional
 uva,University of Virginia,234076,VA,public,public_flagship,True,True,False,optional
 georgia-tech,Georgia Institute of Technology,139755,GA,public,public_flagship,False,True,False,required
 williams,Williams College,168342,MA,private,top_lac_ed,True,False,False,optional
