@@ -1,0 +1,28 @@
+{
+  "config_name": "kappa1_low",
+  "max_rhat": 1.2992691196164916,
+  "worst_rhat_var": "beta_gpa",
+  "min_ess_bulk": 5.418737089996415,
+  "worst_ess_var": "beta_gpa",
+  "n_divergences": 9,
+  "min_bfmi": 0.7961528831438689,
+  "elapsed_seconds": 2275.577036999981,
+  "config": {
+    "name": "kappa1_low",
+    "label": "Strategic submit slope (low)",
+    "axis": "kappa1_prior_mean",
+    "value": 0.9,
+    "baseline_value": 1.6,
+    "n_quad": 11,
+    "draws": 550,
+    "tune": 650,
+    "chains": 2,
+    "target_accept": 0.95,
+    "random_seed": 42,
+    "rho_pool": 0.55,
+    "kappa1_prior_mean": 0.9,
+    "tau_miss_scale": 0.25,
+    "yield_disp_scale": 0.15
+  },
+  "npz_bytes": 777786
+}

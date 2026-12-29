@@ -1,0 +1,28 @@
+{
+  "config_name": "rho_pool_high",
+  "max_rhat": 1.0768511377306724,
+  "worst_rhat_var": "beta_gpa",
+  "min_ess_bulk": 27.523072651401232,
+  "worst_ess_var": "mu_gpa_raw",
+  "n_divergences": 4,
+  "min_bfmi": 0.8034630828473305,
+  "elapsed_seconds": 2203.5737467000727,
+  "config": {
+    "name": "rho_pool_high",
+    "label": "Pool corr (high)",
+    "axis": "rho_pool",
+    "value": 0.75,
+    "baseline_value": 0.55,
+    "n_quad": 11,
+    "draws": 550,
+    "tune": 650,
+    "chains": 2,
+    "target_accept": 0.95,
+    "random_seed": 42,
+    "rho_pool": 0.75,
+    "kappa1_prior_mean": 1.6,
+    "tau_miss_scale": 0.25,
+    "yield_disp_scale": 0.15
+  },
+  "npz_bytes": 777617
+}

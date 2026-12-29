@@ -1,0 +1,28 @@
+{
+  "config_name": "yield_disp_high",
+  "max_rhat": 1.0324242682539708,
+  "worst_rhat_var": "beta_gpa",
+  "min_ess_bulk": 111.47675348109345,
+  "worst_ess_var": "alpha",
+  "n_divergences": 9,
+  "min_bfmi": 0.7144443432237118,
+  "elapsed_seconds": 2024.8546988000162,
+  "config": {
+    "name": "yield_disp_high",
+    "label": "Yield dispersion (high)",
+    "axis": "yield_disp_scale",
+    "value": 0.3,
+    "baseline_value": 0.15,
+    "n_quad": 11,
+    "draws": 550,
+    "tune": 650,
+    "chains": 2,
+    "target_accept": 0.95,
+    "random_seed": 42,
+    "rho_pool": 0.55,
+    "kappa1_prior_mean": 1.6,
+    "tau_miss_scale": 0.25,
+    "yield_disp_scale": 0.3
+  },
+  "npz_bytes": 776880
+}

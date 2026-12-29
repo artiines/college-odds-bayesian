@@ -1,0 +1,28 @@
+{
+  "config_name": "baseline",
+  "max_rhat": 1.2327409010931945,
+  "worst_rhat_var": "mu_gpa",
+  "min_ess_bulk": 7.736421202286406,
+  "worst_ess_var": "beta_gpa",
+  "n_divergences": 35,
+  "min_bfmi": 0.7918261457989993,
+  "elapsed_seconds": 2736.0027908999473,
+  "config": {
+    "name": "baseline",
+    "label": "Baseline",
+    "axis": "baseline",
+    "value": 0.0,
+    "baseline_value": 0.0,
+    "n_quad": 11,
+    "draws": 700,
+    "tune": 800,
+    "chains": 2,
+    "target_accept": 0.95,
+    "random_seed": 42,
+    "rho_pool": 0.55,
+    "kappa1_prior_mean": 1.6,
+    "tau_miss_scale": 0.25,
+    "yield_disp_scale": 0.15
+  },
+  "npz_bytes": 988548
+}

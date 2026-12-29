@@ -1,0 +1,338 @@
+{
+  "wall_seconds": 4477.21,
+  "n_schools": 15,
+  "n_cycles": 3,
+  "school_slugs": [
+    "mit",
+    "dartmouth",
+    "brown",
+    "georgetown",
+    "stanford",
+    "columbia",
+    "cornell",
+    "nyu",
+    "uc-berkeley",
+    "ucla",
+    "uc-san-diego",
+    "umich",
+    "uva",
+    "georgia-tech",
+    "williams"
+  ],
+  "cycle_years": [
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "configs": {
+    "baseline": {
+      "config_name": "baseline",
+      "max_rhat": 1.2327409010931945,
+      "worst_rhat_var": "mu_gpa",
+      "min_ess_bulk": 7.736421202286406,
+      "worst_ess_var": "beta_gpa",
+      "n_divergences": 35,
+      "min_bfmi": 0.7918261457989993,
+      "elapsed_seconds": 2736.0027908999473,
+      "config": {
+        "name": "baseline",
+        "label": "Baseline",
+        "axis": "baseline",
+        "value": 0.0,
+        "baseline_value": 0.0,
+        "n_quad": 11,
+        "draws": 700,
+        "tune": 800,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 988548
+    },
+    "rho_pool_low": {
+      "config_name": "rho_pool_low",
+      "max_rhat": 1.0306101728334462,
+      "worst_rhat_var": "mu_log_beta_test",
+      "min_ess_bulk": 110.30572318281138,
+      "worst_ess_var": "beta_gpa",
+      "n_divergences": 19,
+      "min_bfmi": 0.7860192435349184,
+      "elapsed_seconds": 2173.424384200014,
+      "config": {
+        "name": "rho_pool_low",
+        "label": "Pool corr (low)",
+        "axis": "rho_pool",
+        "value": 0.35,
+        "baseline_value": 0.55,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.35,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 774785
+    },
+    "rho_pool_high": {
+      "config_name": "rho_pool_high",
+      "max_rhat": 1.0768511377306724,
+      "worst_rhat_var": "beta_gpa",
+      "min_ess_bulk": 27.523072651401232,
+      "worst_ess_var": "mu_gpa_raw",
+      "n_divergences": 4,
+      "min_bfmi": 0.8034630828473305,
+      "elapsed_seconds": 2203.5737467000727,
+      "config": {
+        "name": "rho_pool_high",
+        "label": "Pool corr (high)",
+        "axis": "rho_pool",
+        "value": 0.75,
+        "baseline_value": 0.55,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.75,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 777617
+    },
+    "kappa1_low": {
+      "config_name": "kappa1_low",
+      "max_rhat": 1.2992691196164916,
+      "worst_rhat_var": "beta_gpa",
+      "min_ess_bulk": 5.418737089996415,
+      "worst_ess_var": "beta_gpa",
+      "n_divergences": 9,
+      "min_bfmi": 0.7961528831438689,
+      "elapsed_seconds": 2275.577036999981,
+      "config": {
+        "name": "kappa1_low",
+        "label": "Strategic submit slope (low)",
+        "axis": "kappa1_prior_mean",
+        "value": 0.9,
+        "baseline_value": 1.6,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 0.9,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 777786
+    },
+    "kappa1_high": {
+      "config_name": "kappa1_high",
+      "max_rhat": 1.1060761801275465,
+      "worst_rhat_var": "mu_gpa_raw",
+      "min_ess_bulk": 13.109590129358095,
+      "worst_ess_var": "mu_gpa_raw",
+      "n_divergences": 63,
+      "min_bfmi": 0.7643541930552739,
+      "elapsed_seconds": 2091.162886799895,
+      "config": {
+        "name": "kappa1_high",
+        "label": "Strategic submit slope (high)",
+        "axis": "kappa1_prior_mean",
+        "value": 2.5,
+        "baseline_value": 1.6,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 2.5,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 763457
+    },
+    "tau_miss_low": {
+      "config_name": "tau_miss_low",
+      "max_rhat": 1.0344198345033961,
+      "worst_rhat_var": "beta_test",
+      "min_ess_bulk": 29.77237610214024,
+      "worst_ess_var": "beta_gpa",
+      "n_divergences": 21,
+      "min_bfmi": 0.7345740997018196,
+      "elapsed_seconds": 2189.77448189992,
+      "config": {
+        "name": "tau_miss_low",
+        "label": "Non-submitter heterogeneity (low)",
+        "axis": "tau_miss_scale",
+        "value": 0.1,
+        "baseline_value": 0.25,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.1,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 774226
+    },
+    "tau_miss_high": {
+      "config_name": "tau_miss_high",
+      "max_rhat": 1.2831331189900768,
+      "worst_rhat_var": "mu_gpa",
+      "min_ess_bulk": 5.730579994195156,
+      "worst_ess_var": "mu_gpa_raw",
+      "n_divergences": 1,
+      "min_bfmi": 0.7997848531766091,
+      "elapsed_seconds": 2220.7917279000394,
+      "config": {
+        "name": "tau_miss_high",
+        "label": "Non-submitter heterogeneity (high)",
+        "axis": "tau_miss_scale",
+        "value": 0.5,
+        "baseline_value": 0.25,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.5,
+        "yield_disp_scale": 0.15
+      },
+      "npz_bytes": 778794
+    },
+    "yield_disp_low": {
+      "config_name": "yield_disp_low",
+      "max_rhat": 1.1846202153668046,
+      "worst_rhat_var": "mu_gpa",
+      "min_ess_bulk": 10.328049649634103,
+      "worst_ess_var": "mu_gpa_raw",
+      "n_divergences": 10,
+      "min_bfmi": 0.8327542746620177,
+      "elapsed_seconds": 2259.151872599963,
+      "config": {
+        "name": "yield_disp_low",
+        "label": "Yield dispersion (low)",
+        "axis": "yield_disp_scale",
+        "value": 0.08,
+        "baseline_value": 0.15,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.08
+      },
+      "npz_bytes": 776803
+    },
+    "yield_disp_high": {
+      "config_name": "yield_disp_high",
+      "max_rhat": 1.0324242682539708,
+      "worst_rhat_var": "beta_gpa",
+      "min_ess_bulk": 111.47675348109345,
+      "worst_ess_var": "alpha",
+      "n_divergences": 9,
+      "min_bfmi": 0.7144443432237118,
+      "elapsed_seconds": 2024.8546988000162,
+      "config": {
+        "name": "yield_disp_high",
+        "label": "Yield dispersion (high)",
+        "axis": "yield_disp_scale",
+        "value": 0.3,
+        "baseline_value": 0.15,
+        "n_quad": 11,
+        "draws": 550,
+        "tune": 650,
+        "chains": 2,
+        "target_accept": 0.95,
+        "random_seed": 42,
+        "rho_pool": 0.55,
+        "kappa1_prior_mean": 1.6,
+        "tau_miss_scale": 0.25,
+        "yield_disp_scale": 0.3
+      },
+      "npz_bytes": 776880
+    }
+  },
+  "web_export": {
+    "out_dir": "web\\public\\data",
+    "n_draws_web": 400,
+    "decimals": 4,
+    "total_raw_bytes": 5769235,
+    "total_gzip_bytes": 1891291,
+    "files": {
+      "constants.json": {
+        "raw_bytes": 5871,
+        "gzip_bytes": 2345
+      },
+      "draws_baseline.json": {
+        "raw_bytes": 630410,
+        "gzip_bytes": 208777
+      },
+      "draws_oat_kappa1_high.json": {
+        "raw_bytes": 631715,
+        "gzip_bytes": 207876
+      },
+      "draws_oat_kappa1_low.json": {
+        "raw_bytes": 629065,
+        "gzip_bytes": 208733
+      },
+      "draws_oat_rho_pool_high.json": {
+        "raw_bytes": 629498,
+        "gzip_bytes": 208853
+      },
+      "draws_oat_rho_pool_low.json": {
+        "raw_bytes": 631019,
+        "gzip_bytes": 208244
+      },
+      "draws_oat_tau_miss_high.json": {
+        "raw_bytes": 628018,
+        "gzip_bytes": 210832
+      },
+      "draws_oat_tau_miss_low.json": {
+        "raw_bytes": 633027,
+        "gzip_bytes": 207288
+      },
+      "draws_oat_yield_disp_high.json": {
+        "raw_bytes": 630238,
+        "gzip_bytes": 207477
+      },
+      "draws_oat_yield_disp_low.json": {
+        "raw_bytes": 629911,
+        "gzip_bytes": 209339
+      },
+      "parity_fixtures.json": {
+        "raw_bytes": 21993,
+        "gzip_bytes": 3394
+      },
+      "schools.json": {
+        "raw_bytes": 68470,
+        "gzip_bytes": 8133
+      }
+    }
+  }
+}
