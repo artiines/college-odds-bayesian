@@ -19,6 +19,17 @@ Key numerical design choices for smooth, fast NUTS sampling on PyTensor/NumbaLin
 3. Non-numeric CDS C7 holistic summary (``c7_holistic_score``) intentionally excludes
    ``c7_test_scores`` so Stanford's 2025-26 C7 update (reflecting Fall 2026+ testing policy
    while C1/C9 reflect Fall 2025) does not distort the weak ``sigma_h`` prior modulation.
+   Schools with fewer than 3 distinct known non-numeric C7 factors (e.g., UCLA) default to 0.5.
+4. Unreported EA rounds (e.g., MIT, Georgetown, Stanford, UMich, Georgia Tech 2024-25/2025-26):
+   ``gamma_ea`` pools transparently to the hierarchical EA prior while ``alpha`` absorbs the
+   pooled admit rate.
+5. SAT kernel bandwidth tradeoff: ``h_sat = 0.09`` (~19 SAT pts) keeps inflation of tight
+   selective IQRs (50 pts ≈ 0.176 SD) modest (+12% vs +43% at ``h_sat = 0.18``) while staying
+   smooth across ``n_quad >= 11`` quadrature grids.
+6. Dual-split trial weighting: when a school-cycle reports both an early-round split
+   (ED/EA + RD) and a residency split (in-state/OOS/intl), each ``BetaBinomial`` row is
+   weighted by ``0.5`` via ``pm.Potential`` so every school-cycle contributes 1x total
+   applicant log-likelihood weight rather than 2x.
 """
 
 from __future__ import annotations
@@ -440,13 +451,13 @@ def prepare_model_data(
                     cycle_raw_bench[s][t] = mid
 
         # Submitted-score fraction only enters likelihood for optional/flexible policies
+        # when BOTH SAT and ACT submission shares are reported (avoids downward bias when
+        # one component is missing, e.g., UVA 2025-26 reporting SAT=0.60 with ACT=NaN).
         if published and p_code in (POLICY_TO_CODE["optional"], POLICY_TO_CODE["flexible"]):
             pct_sat = row.get("pct_submitting_sat")
             pct_act = row.get("pct_submitting_act")
-            has_sat = _is_valid_number(pct_sat)
-            has_act = _is_valid_number(pct_act)
-            if has_sat or has_act:
-                total_sub = (float(pct_sat) if has_sat else 0.0) + (float(pct_act) if has_act else 0.0)
+            if _is_valid_number(pct_sat) and _is_valid_number(pct_act):
+                total_sub = float(pct_sat) + float(pct_act)
                 pct_sub_obs[s, t] = float(np.clip(total_sub, 0.01, 0.99))
                 pct_sub_mask[s, t] = True
 
@@ -568,33 +579,23 @@ def _probit(x: Any) -> Any:
     return 0.5 * (1.0 + pt.erf(x / math.sqrt(2.0)))
 
 
-def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
-    """Build the vectorized hierarchical latent-index PyMC model."""
+def build_betabinomial_table(data: PreparedModelData) -> dict[str, np.ndarray]:
+    """Build compact unique (cell, round, residency) BetaBinomial table with 1x per-cycle weights.
+
+    When a school-cycle reports both an early-round split and a residency split (e.g., UVA
+    2024-25/2025-26, Georgia Tech 2023-24), each row receives ``lik_weight = 0.5`` so the
+    two partitions together contribute 1x total applicant log-likelihood weight instead of 2x.
+    """
     S, T = data.S, data.T
-    z1_q, z2_q, log_w_q = make_bivariate_quadrature(config.rho_pool, config.n_quad)
-    z1_t = pt.as_tensor_variable(z1_q, dtype="float64")
-    z2_t = pt.as_tensor_variable(z2_q, dtype="float64")
-    log_w_t = pt.as_tensor_variable(log_w_q, dtype="float64")
-    w_q_t = pt.exp(log_w_t)
-
-    is_public_f = data.is_public.astype("float64")
-    offers_ed_f = data.offers_ed.astype("float64")
-    offers_ea_f = data.offers_ea.astype("float64")
-
-    is_required = (data.policy_code == POLICY_TO_CODE["required"]).astype("float64")
-    is_optional = (
-        (data.policy_code == POLICY_TO_CODE["optional"])
-        | (data.policy_code == POLICY_TO_CODE["flexible"])
-    ).astype("float64")
-    test_used = (data.policy_code != POLICY_TO_CODE["blind"]).astype("float64")
-    miss_active = is_optional
-
-    # Precompute applicant shares across rounds and residency buckets for marginal mixing
     res_all_obs = (
         data.is_public[:, None]
         & data.res_in_obs_mask
         & data.res_oos_obs_mask
         & data.res_intl_obs_mask
+    )
+    res_any_obs = (
+        data.is_public[:, None]
+        & (data.res_in_obs_mask | data.res_oos_obs_mask | data.res_intl_obs_mask)
     )
     w_in = np.ones((S, T), dtype="float64")
     w_oos = np.zeros((S, T), dtype="float64")
@@ -621,6 +622,8 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
         & (rd_admitted_arr >= 0)
         & (rd_admitted_arr <= rd_applied_arr)
     )
+    dual_split = has_early & res_any_obs
+    cell_lik_weight = np.where(dual_split, 0.5, 1.0).ravel()
 
     ed_idx = np.flatnonzero(data.ed_obs_mask.ravel())
     ea_idx = np.flatnonzero(data.ea_obs_mask.ravel())
@@ -629,19 +632,15 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
     res_oos_idx = np.flatnonzero(data.res_oos_obs_mask.ravel())
     res_intl_idx = np.flatnonzero(data.res_intl_obs_mask.ravel())
 
-    sat25_idx = np.flatnonzero(data.sat_p25_mask.ravel())
-    sat50_idx = np.flatnonzero(data.sat_p50_mask.ravel())
-    sat75_idx = np.flatnonzero(data.sat_p75_mask.ravel())
-    sub_idx = np.flatnonzero(data.pct_sub_mask.ravel())
-
-    # Precompute compact unique (cell, round_kind, res_kind) evaluation table for all BetaBinomial terms
     # round_kind: 0=RD, 1=ED, 2=EA; res_kind: 0=in_state/none, 1=out_of_state, 2=international
     combo_to_eval: dict[tuple[int, int, int], int] = {}
     eval_cells: list[int] = []
     eval_rounds: list[int] = []
     eval_res: list[int] = []
+    bb_cell_list: list[int] = []
     bb_n_list: list[int] = []
     bb_k_list: list[int] = []
+    bb_w_list: list[float] = []
     bb_mix_triples: list[tuple[int, int, float]] = []
 
     def _register_combo(cell_i: int, r_kind: int, res_kind: int) -> int:
@@ -661,8 +660,10 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
         k_f = k_arr.ravel()
         for cell_i in flat_idx:
             row_i = len(bb_n_list)
+            bb_cell_list.append(int(cell_i))
             bb_n_list.append(int(n_f[cell_i]))
             bb_k_list.append(int(k_f[cell_i]))
+            bb_w_list.append(float(cell_lik_weight[cell_i]))
             for res_kind, w_val in ((0, float(w_in_f[cell_i])), (1, float(w_oos_f[cell_i])), (2, float(w_intl_f[cell_i]))):
                 if w_val > 0.0:
                     bb_mix_triples.append((row_i, _register_combo(int(cell_i), r_kind, res_kind), w_val))
@@ -675,8 +676,10 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
         k_f = k_arr.ravel()
         for cell_i in flat_idx:
             row_i = len(bb_n_list)
+            bb_cell_list.append(int(cell_i))
             bb_n_list.append(int(n_f[cell_i]))
             bb_k_list.append(int(k_f[cell_i]))
+            bb_w_list.append(float(cell_lik_weight[cell_i]))
             for r_kind, w_val in ((0, float(rd_f[cell_i])), (1, float(ed_f[cell_i])), (2, float(ea_f[cell_i]))):
                 if w_val > 0.0:
                     bb_mix_triples.append((row_i, _register_combo(int(cell_i), r_kind, res_kind), w_val))
@@ -690,14 +693,66 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
 
     n_bb = len(bb_n_list)
     n_eval = len(eval_cells)
-    eval_cells_arr = np.asarray(eval_cells, dtype="int64")
-    eval_rounds_arr = np.asarray(eval_rounds, dtype="int64")
-    eval_res_arr = np.asarray(eval_res, dtype="int64")
-    bb_n_arr = np.asarray(bb_n_list, dtype="int64")
-    bb_k_arr = np.asarray(bb_k_list, dtype="int64")
-    mix_mat_np = np.zeros((n_bb, n_eval), dtype="float64")
+    mix_mat = np.zeros((n_bb, n_eval), dtype="float64")
     for row_i, col_i, w_val in bb_mix_triples:
-        mix_mat_np[row_i, col_i] = w_val
+        mix_mat[row_i, col_i] = w_val
+
+    return {
+        "eval_cells": np.asarray(eval_cells, dtype="int64"),
+        "eval_rounds": np.asarray(eval_rounds, dtype="int64"),
+        "eval_res": np.asarray(eval_res, dtype="int64"),
+        "bb_cells": np.asarray(bb_cell_list, dtype="int64"),
+        "bb_n": np.asarray(bb_n_list, dtype="int64"),
+        "bb_k": np.asarray(bb_k_list, dtype="int64"),
+        "bb_lik_weight": np.asarray(bb_w_list, dtype="float64"),
+        "mix_mat": mix_mat,
+        "w_oos": w_oos,
+        "w_intl": w_intl,
+        "ed_share": ed_share,
+        "ea_share": ea_share,
+    }
+
+
+def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
+    """Build the vectorized hierarchical latent-index PyMC model."""
+    S, T = data.S, data.T
+    z1_q, z2_q, log_w_q = make_bivariate_quadrature(config.rho_pool, config.n_quad)
+    z1_t = pt.as_tensor_variable(z1_q, dtype="float64")
+    z2_t = pt.as_tensor_variable(z2_q, dtype="float64")
+    log_w_t = pt.as_tensor_variable(log_w_q, dtype="float64")
+    w_q_t = pt.exp(log_w_t)
+
+    is_public_f = data.is_public.astype("float64")
+    offers_ed_f = data.offers_ed.astype("float64")
+    offers_ea_f = data.offers_ea.astype("float64")
+
+    is_required = (data.policy_code == POLICY_TO_CODE["required"]).astype("float64")
+    is_optional = (
+        (data.policy_code == POLICY_TO_CODE["optional"])
+        | (data.policy_code == POLICY_TO_CODE["flexible"])
+    ).astype("float64")
+    test_used = (data.policy_code != POLICY_TO_CODE["blind"]).astype("float64")
+    miss_active = is_optional
+
+    bb_table = build_betabinomial_table(data)
+    eval_cells_arr = bb_table["eval_cells"]
+    eval_rounds_arr = bb_table["eval_rounds"]
+    eval_res_arr = bb_table["eval_res"]
+    bb_n_arr = bb_table["bb_n"]
+    bb_k_arr = bb_table["bb_k"]
+    bb_w_arr = bb_table["bb_lik_weight"]
+    mix_mat_np = bb_table["mix_mat"]
+    w_oos = bb_table["w_oos"]
+    w_intl = bb_table["w_intl"]
+    ed_share = bb_table["ed_share"]
+    ea_share = bb_table["ea_share"]
+    n_bb = int(bb_n_arr.size)
+    n_eval = int(eval_cells_arr.size)
+
+    sat25_idx = np.flatnonzero(data.sat_p25_mask.ravel())
+    sat50_idx = np.flatnonzero(data.sat_p50_mask.ravel())
+    sat75_idx = np.flatnonzero(data.sat_p75_mask.ravel())
+    sub_idx = np.flatnonzero(data.pct_sub_mask.ravel())
 
     # Precompute integer soft counts for unmasked C11 GPA bands
     c11_idx_all = np.flatnonzero(data.gpa_band_mask.ravel())
@@ -907,13 +962,13 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
 
             mix_mat_t = pt.as_tensor_variable(mix_mat_np, dtype="float64")
             bb_probs = pt.clip(pt.dot(mix_mat_t, eval_rates), 1e-5, 1.0 - 1e-5)
-            pm.BetaBinomial(
-                "admit_counts",
+            bb_dist = pm.BetaBinomial.dist(
                 n=bb_n_arr,
                 alpha=bb_probs * nu,
                 beta=(1.0 - bb_probs) * nu,
-                observed=bb_k_arr,
             )
+            bb_w_t = pt.as_tensor_variable(bb_w_arr, dtype="float64")
+            pm.Potential("admit_counts_lik", pt.sum(bb_w_t * pm.logp(bb_dist, bb_k_arr)))
 
         # Single-pass pooled node weights for enrolled/admitted score & GPA marginals
         ed_share_t = pt.as_tensor_variable(ed_share, dtype="float64")
@@ -942,7 +997,7 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
 
             # Smooth conditional enrolled SAT quantile CDF likelihood (m=1 submitters)
             if sat25_idx.size > 0 or sat50_idx.size > 0 or sat75_idx.size > 0:
-                h_sat = 0.18
+                h_sat = 0.09
                 w_sub_marg = w_q_t[None, :] * p_sub_marg * p_m1_avg
                 w_sub_norm = w_sub_marg / (pt.sum(w_sub_marg, axis=-1, keepdims=True) + 1e-12)
                 z_test_marg = pt.reshape(z_test_stk, (n_cells, n_quad_pts))[marginal_cells]
@@ -1025,25 +1080,35 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
     return model
 
 
+def _extract_worst_stat(obj: Any, reducer: str) -> tuple[float, str | None]:
+    """Extract worst finite scalar and its variable name across ArviZ 1.4 outputs."""
+    worst_val = float("nan")
+    worst_var: str | None = None
+    if hasattr(obj, "data_vars"):
+        items = [(str(var), np.asarray(obj[var], dtype="float64").ravel()) for var in obj.data_vars]
+    elif hasattr(obj, "values"):
+        items = [("value", np.asarray(obj.values, dtype="float64").ravel())]
+    else:
+        items = [("value", np.asarray(obj, dtype="float64").ravel())]
+
+    for var_name, flat in items:
+        finite = flat[np.isfinite(flat)]
+        if finite.size == 0:
+            continue
+        candidate = float(np.max(finite) if reducer == "max" else np.min(finite))
+        if not math.isfinite(worst_val) or (
+            (reducer == "max" and candidate > worst_val)
+            or (reducer == "min" and candidate < worst_val)
+        ):
+            worst_val = candidate
+            worst_var = var_name
+    return worst_val, worst_var
+
+
 def _extract_scalar_stat(obj: Any, reducer: str) -> float:
     """Extract a finite scalar across ArviZ 1.4 DataTree/Dataset outputs."""
-    values: list[np.ndarray] = []
-    if hasattr(obj, "data_vars"):
-        for var in obj.data_vars:
-            values.append(np.asarray(obj[var], dtype="float64").ravel())
-    elif hasattr(obj, "values"):
-        arr = np.asarray(obj.values, dtype="float64").ravel()
-        values.append(arr)
-    else:
-        values.append(np.asarray(obj, dtype="float64").ravel())
-
-    if not values:
-        return float("nan")
-    flat = np.concatenate(values)
-    finite = flat[np.isfinite(flat)]
-    if finite.size == 0:
-        return float("nan")
-    return float(np.max(finite) if reducer == "max" else np.min(finite))
+    val, _ = _extract_worst_stat(obj, reducer)
+    return val
 
 
 def sample_model(model: pm.Model, config: ModelConfig) -> tuple[Any, dict[str, Any]]:
@@ -1061,19 +1126,26 @@ def sample_model(model: pm.Model, config: ModelConfig) -> tuple[Any, dict[str, A
         )
     elapsed = time.perf_counter() - start
 
-    present_vars = [v for v in CANONICAL_POSTERIOR_VARS if v in dt["posterior"].data_vars]
-    rhat_obj = az.rhat(dt, var_names=present_vars)
-    ess_obj = az.ess(dt, method="bulk", var_names=present_vars)
+    # Scan ALL posterior variables (canonical + auxiliary) so mixing issues in nuisance
+    # parameters (log_nu, yield_disp, mu_trunc_gpa, mu_weighted_gpa, sigma_pool_*, etc.)
+    # are always surfaced; constant-zero masked slices yield NaN and are skipped.
+    all_vars = list(dt["posterior"].data_vars)
+    rhat_obj = az.rhat(dt, var_names=all_vars)
+    ess_obj = az.ess(dt, method="bulk", var_names=all_vars)
     bfmi_raw = az.bfmi(dt)
 
     diverging = np.asarray(dt["sample_stats"]["diverging"])
     n_divergences = int(np.sum(diverging))
+    max_rhat, worst_rhat_var = _extract_worst_stat(rhat_obj, "max")
+    min_ess_bulk, worst_ess_var = _extract_worst_stat(ess_obj, "min")
     min_bfmi = _extract_scalar_stat(bfmi_raw, "min")
 
     diagnostics: dict[str, Any] = {
         "config_name": config.name,
-        "max_rhat": _extract_scalar_stat(rhat_obj, "max"),
-        "min_ess_bulk": _extract_scalar_stat(ess_obj, "min"),
+        "max_rhat": max_rhat,
+        "worst_rhat_var": worst_rhat_var,
+        "min_ess_bulk": min_ess_bulk,
+        "worst_ess_var": worst_ess_var,
         "n_divergences": n_divergences,
         "min_bfmi": min_bfmi,
         "elapsed_seconds": float(elapsed),

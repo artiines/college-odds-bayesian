@@ -14,6 +14,7 @@ from college_odds.data.schemas import SchoolRegistryEntry
 from college_odds.model.latent_index import (
     GPA_BAND_EDGES,
     PreparedModelData,
+    build_betabinomial_table,
     build_pymc_model,
     prepare_model_data,
     sample_model,
@@ -475,13 +476,13 @@ def test_model_builds_and_prior_predictive_finite_for_all_policies() -> None:
     for name, val in logps.items():
         assert np.isfinite(float(val)), f"Non-finite initial point logp for {name}: {val}"
 
-    # Verify required forces m=1 and blind ignores beta_test in likelihood
+    # Verify required forces m=1 and blind ignores beta_test in likelihood (including potentials)
     blind_only_sc = sc_df[sc_df["slug"] == "blind-pub"].reset_index(drop=True)
     blind_only_reg = [r for r in reg if r.slug == "blind-pub"]
     blind_data = prepare_model_data(blind_only_sc, nc_df, blind_only_reg)
     blind_model = build_pymc_model(blind_data, config)
     init_pt = blind_model.initial_point()
-    logp_fn = blind_model.compile_logp(vars=blind_model.observed_RVs)
+    logp_fn = blind_model.compile_logp(vars=blind_model.observed_RVs + blind_model.potentials)
     base_ll = float(logp_fn(init_pt))
     shifted_pt = dict(init_pt)
     shifted_pt["beta_test_raw"] = init_pt["beta_test_raw"] + 2.5
@@ -494,7 +495,7 @@ def test_model_builds_and_prior_predictive_finite_for_all_policies() -> None:
     req_data = prepare_model_data(req_only_sc, nc_df, req_only_reg)
     req_model = build_pymc_model(req_data, config)
     req_pt = req_model.initial_point()
-    req_logp_fn = req_model.compile_logp(vars=req_model.observed_RVs)
+    req_logp_fn = req_model.compile_logp(vars=req_model.observed_RVs + req_model.potentials)
     req_base_ll = float(req_logp_fn(req_pt))
     req_shifted = dict(req_pt)
     req_shifted["delta_miss_raw"] = req_pt["delta_miss_raw"] + 2.5
@@ -539,10 +540,20 @@ def test_smoke_sample_3_synthetic_schools() -> None:
         assert np.all(np.isfinite(np.asarray(arr))), f"Non-finite draws in {var_name}"
 
     assert diagnostics["config_name"] == "smoke_test"
-    for key in ("max_rhat", "min_ess_bulk", "n_divergences", "min_bfmi", "elapsed_seconds"):
+    for key in (
+        "max_rhat",
+        "worst_rhat_var",
+        "min_ess_bulk",
+        "worst_ess_var",
+        "n_divergences",
+        "min_bfmi",
+        "elapsed_seconds",
+    ):
         assert key in diagnostics
     assert np.isfinite(diagnostics["max_rhat"])
+    assert diagnostics["worst_rhat_var"] in posterior.data_vars
     assert np.isfinite(diagnostics["min_ess_bulk"])
+    assert diagnostics["worst_ess_var"] in posterior.data_vars
     assert diagnostics["n_divergences"] >= 0
     assert np.isfinite(diagnostics["min_bfmi"])
     assert diagnostics["elapsed_seconds"] > 0.0
@@ -587,6 +598,126 @@ def test_prepare_model_data_real_processed_tables() -> None:
     ucla_idx = data.school_slugs.index("ucla")
     assert data.c7_holistic_score[ucla_idx] == pytest.approx(0.5)
 
+    # UVA 2025-26 reports SAT=0.60 with ACT=NaN -> must be masked out of pct_sub_mask
+    uva_idx = data.school_slugs.index("uva")
+    y25_idx = data.cycle_years.index("2025-26")
+    assert bool(data.pct_sub_mask[uva_idx, y25_idx]) is False
+
+    # Dual-split school-cycles (UVA 2024-25/2025-26, Georgia Tech 2023-24) contribute ~1x trials
+    bb_table = build_betabinomial_table(data)
+    for slug, year in (("uva", "2024-25"), ("uva", "2025-26"), ("georgia-tech", "2023-24")):
+        s_i = data.school_slugs.index(slug)
+        t_i = data.cycle_years.index(year)
+        flat_i = s_i * data.T + t_i
+        sel = bb_table["bb_cells"] == flat_i
+        assert np.allclose(bb_table["bb_lik_weight"][sel], 0.5)
+        eff_n = float(np.sum(bb_table["bb_lik_weight"][sel] * bb_table["bb_n"][sel]))
+        assert eff_n == pytest.approx(float(data.applied[s_i, t_i]), rel=0.01)
+
     model = build_pymc_model(data, ModelConfig(n_quad=7))
     for name, val in model.point_logps().items():
         assert np.isfinite(float(val)), f"Non-finite real-data initial logp for {name}: {val}"
+
+
+def test_dual_split_effective_weight_is_1x_and_missing_act_is_masked() -> None:
+    reg = [
+        SchoolRegistryEntry(
+            slug="dual-pub",
+            name="Dual Split Public U",
+            unitid=200001,
+            state="VA",
+            control="public",
+            archetype="public_flagship",
+            offers_ed=True,
+            offers_ea=True,
+            is_restrictive_ea=False,
+            announced_2026_27_test_policy="optional",
+        ),
+        SchoolRegistryEntry(
+            slug="single-priv",
+            name="Single Split Private U",
+            unitid=200002,
+            state="MA",
+            control="private",
+            archetype="test_optional_ed_private",
+            offers_ed=True,
+            offers_ea=False,
+            is_restrictive_ea=False,
+            announced_2026_27_test_policy="optional",
+        ),
+    ]
+    nc_df = pd.DataFrame(
+        [
+            {"UNITID": 200001, "ADM_RATE": 0.16, "SAT_AVG": 1480.0, "sat_total_50": 1480.0},
+            {"UNITID": 200002, "ADM_RATE": 0.10, "SAT_AVG": 1520.0, "sat_total_50": 1520.0},
+        ]
+    )
+    sc_df = pd.DataFrame(
+        [
+            {
+                "slug": "dual-pub",
+                "control": "public",
+                "residency_applies": True,
+                "cycle_year": "2025-26",
+                "published": True,
+                "applied": 10000,
+                "admitted": 1600,
+                "ed_applied": 1000,
+                "ed_admitted": 260,
+                "ea_applied": 6000,
+                "ea_admitted": 1000,
+                "residency_in_state_applied": 3000,
+                "residency_in_state_admitted": 700,
+                "residency_out_of_state_applied": 5500,
+                "residency_out_of_state_admitted": 750,
+                "residency_international_applied": 1500,
+                "residency_international_admitted": 150,
+                "pct_submitting_sat": 0.60,
+                "pct_submitting_act": np.nan,  # missing ACT must mask pct_sub!
+                "gpa_basis": "unknown",
+                "c11_masked": True,
+                "test_policy": "optional",
+                "scorecard_adm_rate": 0.16,
+                "scorecard_sat_50": 1480.0,
+            },
+            {
+                "slug": "single-priv",
+                "control": "private",
+                "residency_applies": False,
+                "cycle_year": "2025-26",
+                "published": True,
+                "applied": 10000,
+                "admitted": 1000,
+                "ed_applied": 2000,
+                "ed_admitted": 400,
+                "ea_applied": np.nan,
+                "ea_admitted": np.nan,
+                "residency_in_state_applied": np.nan,
+                "residency_in_state_admitted": np.nan,
+                "residency_out_of_state_applied": np.nan,
+                "residency_out_of_state_admitted": np.nan,
+                "residency_international_applied": np.nan,
+                "residency_international_admitted": np.nan,
+                "pct_submitting_sat": 0.45,
+                "pct_submitting_act": 0.15,
+                "gpa_basis": "unknown",
+                "c11_masked": True,
+                "test_policy": "optional",
+                "scorecard_adm_rate": 0.10,
+                "scorecard_sat_50": 1520.0,
+            },
+        ]
+    )
+
+    data = prepare_model_data(sc_df, nc_df, reg)
+    assert bool(data.pct_sub_mask[0, 0]) is False
+    assert bool(data.pct_sub_mask[1, 0]) is True
+    assert data.pct_sub_obs[1, 0] == pytest.approx(0.60)
+
+    table = build_betabinomial_table(data)
+    dual_sel = table["bb_cells"] == 0
+    single_sel = table["bb_cells"] == 1
+    assert np.allclose(table["bb_lik_weight"][dual_sel], 0.5)
+    assert np.allclose(table["bb_lik_weight"][single_sel], 1.0)
+    assert float(np.sum(table["bb_lik_weight"][dual_sel] * table["bb_n"][dual_sel])) == pytest.approx(10000.0)
+    assert float(np.sum(table["bb_lik_weight"][single_sel] * table["bb_n"][single_sel])) == pytest.approx(10000.0)
