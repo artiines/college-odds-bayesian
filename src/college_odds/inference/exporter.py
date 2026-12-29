@@ -283,9 +283,29 @@ def generate_parity_fixtures(
     idx_opt_ed = _pick_school_index(
         school_meta, lambda m: _latest_policy(m) == "optional" and m["offers_ed"]
     )
+    idx_flex = _pick_school_index(
+        school_meta, lambda m: _latest_policy(m) == "flexible", fallback=idx_opt_ed
+    )
     idx_blind = _pick_school_index(school_meta, lambda m: _latest_policy(m) == "blind")
     idx_unrep_ea = _pick_school_index(
         school_meta, lambda m: m["offers_ea"] and _latest_ea_status(m) == "pooled_unreported"
+    )
+    idx_opt_unrep_ea = _pick_school_index(
+        school_meta,
+        lambda m: (
+            _latest_policy(m) == "optional"
+            and m["offers_ea"]
+            and _latest_ea_status(m) == "pooled_unreported"
+        ),
+        fallback=idx_unrep_ea,
+    )
+    idx_rep_ea = _pick_school_index(
+        school_meta,
+        lambda m: m["offers_ea"] and _latest_ea_status(m) == "reported",
+        fallback=idx_unrep_ea,
+    )
+    idx_lac = _pick_school_index(
+        school_meta, lambda m: m.get("archetype") == "top_lac_ed", fallback=idx_opt_ed
     )
     idx_pub = _pick_school_index(
         school_meta,
@@ -325,6 +345,16 @@ def generate_parity_fixtures(
             ApplicantProfile(gpa=3.85, sat=None, act=None, round="RD", home_state="NY"),
         ),
         (
+            "flexible_submit_sat",
+            idx_flex,
+            ApplicantProfile(gpa=3.86, sat=1500.0, round="RD", home_state="NY"),
+        ),
+        (
+            "flexible_omit_score",
+            idx_flex,
+            ApplicantProfile(gpa=3.86, sat=None, act=None, round="RD", home_state="NY"),
+        ),
+        (
             "optional_act_concordance",
             idx_opt_ed,
             ApplicantProfile(gpa=3.78, sat=None, act=33.0, round="RD", home_state="CA"),
@@ -333,6 +363,21 @@ def generate_parity_fixtures(
             "unreported_ea_pooled",
             idx_unrep_ea,
             ApplicantProfile(gpa=3.90, sat=1510.0, round="EA_or_REA", home_state="CA"),
+        ),
+        (
+            "optional_unreported_ea_pooled",
+            idx_opt_unrep_ea,
+            ApplicantProfile(gpa=3.90, sat=1510.0, round="EA_or_REA", home_state="CA"),
+        ),
+        (
+            "reported_ea_public",
+            idx_rep_ea,
+            ApplicantProfile(gpa=3.85, sat=1460.0, round="EA_or_REA", home_state="VA"),
+        ),
+        (
+            "top_lac_ed",
+            idx_lac,
+            ApplicantProfile(gpa=3.92, sat=1510.0, round="ED", home_state="MA"),
         ),
         (
             "blind_uc_ignores_high_sat",
@@ -386,6 +431,16 @@ def generate_parity_fixtures(
             "extreme_clamped_inputs",
             idx_opt_ed,
             ApplicantProfile(gpa=4.5, sat=None, act=40.0, round="RD", home_state="CA"),
+        ),
+        (
+            "extreme_low_clamped_sat",
+            idx_opt_ed,
+            ApplicantProfile(gpa=0.0, sat=200.0, round="RD", home_state="CA"),
+        ),
+        (
+            "extreme_low_clamped_act",
+            idx_opt_ed,
+            ApplicantProfile(gpa=1.5, sat=None, act=8.0, round="RD", home_state="CA"),
         ),
     ]
 
