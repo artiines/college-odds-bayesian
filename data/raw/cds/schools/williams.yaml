@@ -1,0 +1,157 @@
+slug: williams
+cycles:
+  - slug: williams
+    cycle_year: "2023-24"
+    published: true
+    applied: 11465
+    admitted: 1145
+    enrolled: 541
+    ed1_applied: 943
+    ed1_admitted: 255
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1480
+      p50: null
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.42
+    pct_submitting_act: 0.18
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Williams reports C11 and C12 high school GPA tables as N/A in its Common Data Set filings."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.williams.edu/institutional-research/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "williams.edu returned HTTP 403 to automated HTTP fetch; C1/C21/C9 figures verified via search excerpts of Williams 2023-24 CDS. SAT/ACT p50, residency counts, and C7 left null/unknown."
+
+  - slug: williams
+    cycle_year: "2024-25"
+    published: true
+    applied: 15411
+    admitted: 1272
+    enrolled: 547
+    ed1_applied: 1067
+    ed1_admitted: 249
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1500
+      p50: null
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.35
+    pct_submitting_act: 0.17
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Williams reports C11 and C12 high school GPA tables as N/A in its Common Data Set filings."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.williams.edu/institutional-research/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "williams.edu returned HTTP 403 to automated HTTP fetch; C1/C21/C9 figures verified via search excerpts of Williams 2024-25 CDS (matches College Scorecard ADM_RATE=0.0825 vs 1272/15411=0.08254). SAT/ACT p50, residency counts, and C7 left null/unknown."
+
+  - slug: williams
+    cycle_year: "2025-26"
+    published: true
+    applied: 15520
+    admitted: 1336
+    enrolled: 567
+    ed1_applied: 964
+    ed1_admitted: 256
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1490
+      p50: null
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.43
+    pct_submitting_act: 0.18
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Williams reports C11 and C12 high school GPA tables as N/A in its Common Data Set filings."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.williams.edu/institutional-research/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "williams.edu returned HTTP 403 to automated HTTP fetch; C1/C21/C9 figures verified via search excerpts of Williams 2025-26 CDS. Note: C9 reported 242 SAT / 104 ACT submitters (43% / 18%). SAT/ACT p50, residency counts, and C7 left null/unknown."

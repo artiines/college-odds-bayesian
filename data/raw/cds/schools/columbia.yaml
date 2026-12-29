@@ -1,0 +1,163 @@
+slug: columbia
+cycles:
+  - slug: columbia
+    cycle_year: "2023-24"
+    published: true
+    applied: 57126
+    admitted: 2284
+    enrolled: 1454
+    ed1_applied: 5733
+    ed1_admitted: 840
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1500
+      p50: null
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.40
+    pct_submitting_act: 0.22
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 not directly verified from 2023-24 PDF excerpt due to HTTP 403 on opir.columbia.edu."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://opir.columbia.edu/cds"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering (excludes General Studies) and were cross-checked via search excerpts of Columbia's official 2023-24 CDS PDF and Columbia Spectator coverage. C7 aligned with verified 2025-26 Columbia CDS ratings. SAT/ACT p50 and residency counts left null as not directly verified in excerpt."
+
+  - slug: columbia
+    cycle_year: "2024-25"
+    published: true
+    applied: 60247
+    admitted: 2325
+    enrolled: 1483
+    ed1_applied: 6007
+    ed1_admitted: 795
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1510
+      p50: 1540
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 36
+    pct_submitting_sat: 0.44
+    pct_submitting_act: 0.17
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 not directly verified for 2024-25 cycle due to HTTP 403 on opir.columbia.edu."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://opir.columbia.edu/cds"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering and were cross-checked via search excerpts of Columbia's 2024-25 CDS PDF (matches College Scorecard ADM_RATE=0.0399 closely vs 2325/60247=0.0386). ACT p50, residency counts, and C11 left null."
+
+  - slug: columbia
+    cycle_year: "2025-26"
+    published: true
+    applied: 59611
+    admitted: 2946
+    enrolled: 1797
+    ed1_applied: 5868
+    ed1_admitted: 819
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1510
+      p50: 1540
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.50
+    pct_submitting_act: 0.17
+    gpa_bands:
+      "4.0": 0.749
+      "3.75-3.99": 0.208
+      "3.50-3.74": 0.033
+      "3.25-3.49": 0.009
+      "3.00-3.24": 0.001
+      "2.50-2.99": 0.0
+    pct_reporting_gpa: 0.722
+    gpa_basis: weighted_recalculated
+    gpa_basis_note: "Search excerpts of Columbia 2025-26 CDS report 72.2% of enrolled first-years with GPAs on a 4.0-scale subset, 74.9% in the 4.0 band, and C12 average GPA of 4.25 (> 4.0), indicating weighted GPAs are included."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://opir.columbia.edu/cds"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "opir.columbia.edu returned HTTP 403 to automated HTTP fetch; figures cover Columbia College and Columbia Engineering and were cross-checked via search excerpts of Columbia's official 2025-26 CDS PDF and Columbia Spectator coverage. Class size expanded in Fall 2025 (2,946 admitted, 1,797 enrolled). Test-optional through 2026-27 (reinstating Fall 2028 per announced policy). ACT p50 and residency counts left null."

@@ -1,0 +1,162 @@
+slug: umich
+cycles:
+  - slug: umich
+    cycle_year: "2023-24"
+    published: true
+    applied: 87632
+    admitted: 15722
+    enrolled: 7466
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1350
+      p50: null
+      p75: 1530
+    act_composite:
+      p25: 31
+      p50: null
+      p75: 34
+    pct_submitting_sat: 0.52
+    pct_submitting_act: 0.18
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C12 average GPA reported as 3.90 (~93% reporting) in search excerpts; C11 band shares not verified individually for 2023-24 and CDS does not confirm weighted vs. unweighted calculation."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://obp.umich.edu/campus-statistics/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "obp.umich.edu returned HTTP 403 to automated HTTP fetch; core C1/C9 figures verified via search excerpts of UMich 2023-24 CDS. Offers non-restrictive EA (Nov 1 / Jan 31) but omits counts in CDS C22 -> ea_reporting_status=pooled_unreported. ED was not offered until Fall 2026 entry (2026-27 cycle). Residency counts omitted in CDS C1."
+
+  - slug: umich
+    cycle_year: "2024-25"
+    published: true
+    applied: 98310
+    admitted: 15373
+    enrolled: 7278
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1360
+      p50: null
+      p75: 1530
+    act_composite:
+      p25: 31
+      p50: null
+      p75: 34
+    pct_submitting_sat: 0.51
+    pct_submitting_act: 0.18
+    gpa_bands:
+      "4.0": 0.388
+      "3.75-3.99": 0.551
+      "3.50-3.74": 0.048
+      "3.25-3.49": 0.007
+      "3.00-3.24": 0.004
+    pct_reporting_gpa: 0.924
+    gpa_basis: unknown
+    gpa_basis_note: "C12 average GPA reported as 3.90 (92.4% reporting); search excerpts list C11 shares summing to 0.998 (0.388 + 0.551 + 0.048 + 0.007 + 0.004). Classified unknown pending direct PDF footnote inspection of weighted vs. unweighted GPA basis."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://obp.umich.edu/campus-statistics/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "obp.umich.edu returned HTTP 403 to automated HTTP fetch; core C1/C9/C11/C12 figures verified via search excerpts of UMich 2024-25 CDS (matches College Scorecard ADM_RATE=0.1564 vs 15373/98310=0.15637). Offers non-restrictive EA (omits counts in CDS C22 -> pooled_unreported). ED added starting Fall 2026 entry (2026-27 cycle)."
+
+  - slug: umich
+    cycle_year: "2025-26"
+    published: true
+    applied: 109112
+    admitted: 17915
+    enrolled: 8178
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1370
+      p50: null
+      p75: 1530
+    act_composite:
+      p25: 32
+      p50: null
+      p75: 34
+    pct_submitting_sat: 0.55
+    pct_submitting_act: 0.18
+    gpa_bands: null
+    pct_reporting_gpa: 0.978
+    gpa_basis: unknown
+    gpa_basis_note: "C12 average GPA reported as 3.90 (97.8% reporting); search excerpts conflated 2024-25 and 2025-26 C11 3.75-3.99/3.50-3.74 percentages (55.1%/4.8% vs 54.0%/5.7%), so 2025-26 C11 band shares are left null rather than guessed."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://obp.umich.edu/campus-statistics/common-data-set/"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "obp.umich.edu returned HTTP 403 to automated HTTP fetch; core C1/C9/C12 figures verified via search excerpts of UMich 2025-26 CDS. Offers non-restrictive EA (omits counts in CDS C22 -> pooled_unreported). Registry marks offers_ed=true reflecting UMich's new binding ED plan starting Fall 2026 entry (2026-27 cycle, Nov 1 deadline); ed1 counts are null for 2023-26."

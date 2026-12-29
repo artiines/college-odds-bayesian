@@ -1,0 +1,184 @@
+slug: georgetown
+cycles:
+  - slug: georgetown
+    cycle_year: "2023-24"
+    published: true
+    applied: 25485
+    admitted: 3334
+    enrolled: 1599
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 197
+        admitted: 43
+      out_of_state:
+        applied: 22033
+        admitted: 3029
+      international:
+        applied: 3255
+        admitted: 262
+    sat_total:
+      p25: 1390
+      p50: 1480
+      p75: 1530
+    act_composite:
+      p25: 32
+      p50: 33
+      p75: 34
+    pct_submitting_sat: 0.75
+    pct_submitting_act: 0.34
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.00%)."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: important
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://georgetown.box.com/s/i6ct2x531j7aso2ka3kvw2blur82embn"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://oads.georgetown.edu/commondataset/. C22 checks restrictive EA=Yes (Nov 1 / Dec 15) but omits EA counts. DC residents reported as In-State. C7 verified against 2024-25/2025-26 coordinate layout."
+
+  - slug: georgetown
+    cycle_year: "2024-25"
+    published: true
+    applied: 26131
+    admitted: 3374
+    enrolled: 1575
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 244
+        admitted: 41
+      out_of_state:
+        applied: 22272
+        admitted: 3053
+      international:
+        applied: 3615
+        admitted: 280
+    sat_total:
+      p25: 1400
+      p50: 1490
+      p75: 1540
+    act_composite:
+      p25: 31
+      p50: 33
+      p75: 35
+    pct_submitting_sat: 0.78
+    pct_submitting_act: 0.30
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.00%)."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: important
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://georgetown.box.com/s/rp4p2ly4ej2tsikv827pl48psmb68quv"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://oads.georgetown.edu/commondataset/. C22 restrictive EA=Yes without counts. C9: 1232 SAT (78%), 480 ACT (30%)."
+
+  - slug: georgetown
+    cycle_year: "2025-26"
+    published: true
+    applied: 26822
+    admitted: 3618
+    enrolled: 1589
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 243
+        admitted: 48
+      out_of_state:
+        applied: 22653
+        admitted: 3244
+      international:
+        applied: 3926
+        admitted: 326
+    sat_total:
+      p25: 1405
+      p50: 1480
+      p75: 1530
+    act_composite:
+      p25: 32
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.78
+    pct_submitting_act: 0.32
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.00%)."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: important
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://georgetown.box.com/s/0r8akn4cbm52zjkll6i7uttlb9k36px2"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://oads.georgetown.edu/commondataset/. C22 restrictive EA=Yes without counts. C9: 1239 SAT (78%), 510 ACT (32%)."

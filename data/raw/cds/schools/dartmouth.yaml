@@ -1,0 +1,184 @@
+slug: dartmouth
+cycles:
+  - slug: dartmouth
+    cycle_year: "2023-24"
+    published: true
+    applied: 28841
+    admitted: 1797
+    enrolled: 1209
+    ed1_applied: 3009
+    ed1_admitted: 600
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 416
+        admitted: null
+      out_of_state:
+        applied: 19527
+        admitted: null
+      international:
+        applied: 8898
+        admitted: null
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank; Dartmouth does not publish high school GPA bands."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: considered
+    source_url: "https://www.dartmouth.edu/oir/pdfs/cds_2023-2024.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C1 reports residency applied and enrolled (28 / 1007 / 174), but not admitted by residency. C9 test scores omitted in official 2023-24 PDF. Last test-optional cycle prior to Fall 2025 reinstatement."
+
+  - slug: dartmouth
+    cycle_year: "2024-25"
+    published: true
+    applied: 31656
+    admitted: 1710
+    enrolled: 1182
+    ed1_applied: 3551
+    ed1_admitted: 681
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 468
+        admitted: null
+      out_of_state:
+        applied: 21220
+        admitted: null
+      international:
+        applied: 9968
+        admitted: null
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.00%)."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: considered
+    source_url: "https://www.dartmouth.edu/oir/pdfs/cds_2024-2025.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C8F notes: 'Test Optional Admissions policy ended with the Fall 2024 application cycle. Standardized testing will be required for the Fall 2025 admissions cycle.' C9 omitted in official PDF; residency admitted counts blank."
+
+  - slug: dartmouth
+    cycle_year: "2025-26"
+    published: true
+    applied: 28230
+    admitted: 1699
+    enrolled: 1205
+    ed1_applied: 3552
+    ed1_admitted: 768
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 516
+        admitted: null
+      out_of_state:
+        applied: 19551
+        admitted: null
+      international:
+        applied: 8163
+        admitted: null
+    sat_total:
+      p25: 1440
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 32
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.69
+    pct_submitting_act: 0.33
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.00%)."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: considered
+    source_url: "https://www.dartmouth.edu/oir/pdfs/cds_2025-26.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "First entering class (Fall 2025) under reinstated test-required policy. C9: 826 SAT (69%), 392 ACT (33%). Residency admitted counts blank."

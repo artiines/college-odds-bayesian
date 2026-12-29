@@ -1,0 +1,201 @@
+slug: georgia-tech
+cycles:
+  - slug: georgia-tech
+    cycle_year: "2023-24"
+    published: true
+    applied: 52377
+    admitted: 8622
+    enrolled: 3760
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: 34059
+    ea_admitted: 5413
+    residency_counts:
+      in_state:
+        applied: 9450
+        admitted: 3459
+      out_of_state:
+        applied: 34535
+        admitted: 4328
+      international:
+        applied: 8392
+        admitted: 835
+    sat_total:
+      p25: 1330
+      p50: 1440
+      p75: 1510
+    act_composite:
+      p25: 28
+      p50: 32
+      p75: 34
+    pct_submitting_sat: 0.77
+    pct_submitting_act: 0.35
+    gpa_bands:
+      "4.0": 0.92
+      "3.75-3.99": 0.06
+      "3.50-3.74": 0.01
+      "3.25-3.49": 0.01
+    pct_reporting_gpa: 1.0
+    gpa_basis: weighted_recalculated
+    gpa_basis_note: "CDS C12 average high school GPA is 4.10 (> 4.0) with 92% in the 4.0 band, reflecting Georgia Tech's weighted recalculated GPA scale (+0.5 for AP/IB/DE)."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: not_considered
+      gpa: very_important
+      test_scores: considered
+      essay: important
+      recommendations: considered
+      interview: not_considered
+      extracurriculars: important
+      talent: considered
+      character: very_important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: important
+      state_residency: very_important
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://irp.gatech.edu/sites/default/files/CDS/CDS_2023-2024_V3.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C22 non-restrictive EA reported: 34,059 applied, 5,413 admitted, 2,436 enrolled. USG reinstated mandatory SAT/ACT for Georgia Tech starting Fall 2023 entry."
+
+  - slug: georgia-tech
+    cycle_year: "2024-25"
+    published: true
+    applied: 59789
+    admitted: 8413
+    enrolled: 3850
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 10674
+        admitted: 3536
+      out_of_state:
+        applied: 38320
+        admitted: 3992
+      international:
+        applied: 10795
+        admitted: 885
+    sat_total:
+      p25: 1370
+      p50: 1460
+      p75: 1530
+    act_composite:
+      p25: 30
+      p50: 33
+      p75: 34
+    pct_submitting_sat: 0.77
+    pct_submitting_act: 0.35
+    gpa_bands:
+      "4.0": 0.9254
+      "3.75-3.99": 0.0526
+      "3.50-3.74": 0.0113
+      "3.25-3.49": 0.0033
+      "3.00-3.24": 0.0025
+      "2.50-2.99": 0.0043
+      "2.00-2.49": 0.0006
+    pct_reporting_gpa: 0.943
+    gpa_basis: weighted_recalculated
+    gpa_basis_note: "CDS C12 average high school GPA is 4.14 (> 4.0) with 92.54% at 4.0+, weighted recalculated scale."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: unknown
+      gpa: very_important
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://irp.gatech.edu/sites/default/files/CDS/CDS_2024-2025_FINAL_20FEB2025.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C22 offers non-restrictive EA (Nov 1 / Jan 31) but omits counts in 2024-25 PDF -> ea_reporting_status=pooled_unreported. C7 non-first-col checkboxes did not carry distinct coordinates in pypdf text layer; left unknown rather than assumed."
+
+  - slug: georgia-tech
+    cycle_year: "2025-26"
+    published: true
+    applied: 66881
+    admitted: 8921
+    enrolled: 4071
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 12527
+        admitted: 3691
+      out_of_state:
+        applied: 44596
+        admitted: 4513
+      international:
+        applied: 9758
+        admitted: 716
+    sat_total:
+      p25: 1370
+      p50: 1460
+      p75: 1530
+    act_composite:
+      p25: 31
+      p50: 33
+      p75: 35
+    pct_submitting_sat: 0.78
+    pct_submitting_act: 0.33
+    gpa_bands:
+      "4.0": 0.9585
+      "3.75-3.99": 0.0325
+      "3.50-3.74": 0.0039
+      "3.25-3.49": 0.0010
+      "3.00-3.24": 0.0023
+      "2.50-2.99": 0.0018
+    pct_reporting_gpa: 0.9531
+    gpa_basis: weighted_recalculated
+    gpa_basis_note: "CDS C12 average high school GPA is 4.17 (> 4.0) with 95.85% at 4.0+, weighted recalculated scale."
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: not_considered
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://irp.gatech.edu/sites/default/files/CDS/CDS_2025-2026_FINAL_R4_03JUN2026.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C22 offers non-restrictive EA (Nov 1 / Jan 31) but omits counts in 2025-26 PDF -> ea_reporting_status=pooled_unreported. C9: 3181 SAT (78%), 1348 ACT (33%). C7 checkboxes with merged coordinates left unknown rather than guessed."

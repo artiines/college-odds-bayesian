@@ -1,0 +1,173 @@
+slug: stanford
+cycles:
+  - slug: stanford
+    cycle_year: "2023-24"
+    published: true
+    applied: 53733
+    admitted: 2099
+    enrolled: 1699
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1500
+      p50: 1540
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 35
+    pct_submitting_sat: 0.47
+    pct_submitting_act: 0.22
+    gpa_bands:
+      "4.0": 0.752
+      "3.75-3.99": 0.155
+      "3.50-3.74": 0.058
+      "3.25-3.49": 0.029
+      "3.00-3.24": 0.007
+    pct_reporting_gpa: 0.685
+    gpa_basis: truncated_4.0
+    gpa_basis_note: "CDS C12 average is 3.9 with 75.2% at 4.0 and zero values above 4.0, indicating top-band truncation at 4.0 on the CDS 4.0 scale."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://drive.google.com/file/d/11t0SaMg7GHtBV_rAz82AqbLWLFkI5--H/view?usp=sharing"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://irds.stanford.edu/data-findings/cds. C22 REA=Yes (Nov 1 / Dec 15), counts omitted. C1 sums: applied 27133+26600=53733, admitted 1044+1055=2099, enrolled 846+853=1699. C9: 802 SAT (47%), 368 ACT (22%)."
+
+  - slug: stanford
+    cycle_year: "2024-25"
+    published: true
+    applied: 57326
+    admitted: 2067
+    enrolled: 1693
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1510
+      p50: 1540
+      p75: 1570
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 35
+    pct_submitting_sat: 0.503
+    pct_submitting_act: 0.19
+    gpa_bands:
+      "4.0": 0.733
+      "3.75-3.99": 0.165
+      "3.50-3.74": 0.067
+      "3.25-3.49": 0.030
+      "3.00-3.24": 0.003
+      "2.50-2.99": 0.003
+    pct_reporting_gpa: 0.681
+    gpa_basis: truncated_4.0
+    gpa_basis_note: "CDS C12 average is 3.94 with 73.3% at 4.0; top-band censored at 4.0."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://drive.google.com/file/d/12MjIqdzzHiECf6hfRlbU3RmmIy14hl1H/view?usp=sharing"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://irds.stanford.edu/data-findings/cds. C22 REA=Yes without counts. C9: 857 SAT (50.3%), 324 ACT (19.0%)."
+
+  - slug: stanford
+    cycle_year: "2025-26"
+    published: true
+    applied: 60646
+    admitted: 2302
+    enrolled: 1839
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1520
+      p50: 1550
+      p75: 1570
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 36
+    pct_submitting_sat: 0.5557
+    pct_submitting_act: 0.2094
+    gpa_bands:
+      "4.0": 0.7297
+      "3.75-3.99": 0.1617
+      "3.50-3.74": 0.0789
+      "3.25-3.49": 0.0289
+      "3.00-3.24": 0.0008
+    pct_reporting_gpa: 0.696
+    gpa_basis: truncated_4.0
+    gpa_basis_note: "CDS C12 average is 3.94 with 72.97% at 4.0; top-band censored at 4.0."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://drive.google.com/file/d/1GIPKgVj1d86dkmLkHI_mZVCk_iY6kiCp/view?usp=sharing"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official PDF linked from https://irds.stanford.edu/data-findings/cds. C8F explicitly states: 'Stanford reinstated its standardized testing requirement beginning with applications for Fall 2026 entry.' Thus Fall 2025 entering cohort (2025-26 CDS) was the final test-optional cohort; C7 test_scores reflects Fall 2026+ policy shift to very_important. C22 REA=Yes without counts."

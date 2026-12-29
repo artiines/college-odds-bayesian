@@ -1,0 +1,175 @@
+slug: uva
+cycles:
+  - slug: uva
+    cycle_year: "2023-24"
+    published: true
+    applied: 56528
+    admitted: 9533
+    enrolled: 3966
+    ed1_applied: 4250
+    ed1_admitted: 1041
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1410
+      p50: 1450
+      p75: 1510
+    act_composite:
+      p25: 32
+      p50: null
+      p75: 34
+    pct_submitting_sat: 0.50
+    pct_submitting_act: 0.16
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 GPA distribution not verified for 2023-24 due to HTTP 403/404 on ira.virginia.edu and admission.virginia.edu."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://ira.virginia.edu/common-data-set"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "ira.virginia.edu returned HTTP 404 and admission.virginia.edu returned HTTP 403 to automated HTTP fetch; C1/C9/C21 figures verified via search excerpts of UVA 2023-24 CDS (Class of 2027, Fall 2023 entry). Note: preliminary blog counts on Notes from Peabody (Dec 2022) differ slightly from final CDS C21 (4,250 applied / 1,041 admitted). EA counts and residency totals left null where not directly verified."
+
+  - slug: uva
+    cycle_year: "2024-25"
+    published: true
+    applied: 58951
+    admitted: 9909
+    enrolled: 3961
+    ed1_applied: 4461
+    ed1_admitted: 1245
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 16464
+        admitted: 4269
+      out_of_state:
+        applied: 35526
+        admitted: 4912
+      international:
+        applied: 6961
+        admitted: 728
+    sat_total:
+      p25: 1410
+      p50: null
+      p75: 1520
+    act_composite:
+      p25: 32
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.46
+    pct_submitting_act: 0.14
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 GPA distribution not verified for 2024-25 due to HTTP 403/404 on UVA IR/admissions portals."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://ira.virginia.edu/common-data-set"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "ira.virginia.edu returned HTTP 404 and admission.virginia.edu returned HTTP 403 to automated HTTP fetch; C1/residency/C9/C21 figures verified via search excerpts of UVA 2024-25 CDS (Class of 2028, Fall 2024 entry; matches College Scorecard ADM_RATE=0.1681 vs 9909/58951=0.16809). Residency sums exactly (16464+35526+6961=58951; 4269+4912+728=9909). Notes from Peabody Dec 2023 preliminary ED figures were 4,465 applied / 1,133 initial offers vs final CDS C21 4,461 / 1,245."
+
+  - slug: uva
+    cycle_year: "2025-26"
+    published: true
+    applied: 64457
+    admitted: 10086
+    enrolled: 3978
+    ed1_applied: 4969
+    ed1_admitted: 1376
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: 41885
+    ea_admitted: 6746
+    residency_counts:
+      in_state:
+        applied: 17370
+        admitted: 4092
+      out_of_state:
+        applied: 39271
+        admitted: 5086
+      international:
+        applied: 7816
+        admitted: 908
+    sat_total:
+      p25: 1410
+      p50: null
+      p75: 1510
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: 0.60
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 blank/unavailable in UVA 2025-26 CDS."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://ira.virginia.edu/common-data-set"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "ira.virginia.edu returned HTTP 404 and admission.virginia.edu returned HTTP 403 to automated HTTP fetch; C1/residency/C21/SAT verified via search excerpts of UVA 2025-26 CDS (Class of 2029, Fall 2025 entry). Residency sums exactly (17370+39271+7816=64457; 4092+5086+908=10086). EA counts (41,885 applied / 6,746 initial offers; VA 2,788, OOS 3,958) sourced from official Notes from Peabody Jan 2025 blog post (preliminary; later updated to 7,151 offers in final reporting). Notes from Peabody Dec 2024 preliminary ED figures were 4,971 / 1,282 vs final CDS C21 4,969 / 1,376."

@@ -1,0 +1,16 @@
+slug,name,unitid,state,control,archetype,offers_ed,offers_ea,is_restrictive_ea,announced_2026_27_test_policy
+mit,Massachusetts Institute of Technology,166683,MA,private,test_required_private,false,true,false,required
+dartmouth,Dartmouth College,182670,NH,private,test_required_private,true,false,false,required
+brown,Brown University,217156,RI,private,test_required_private,true,false,false,required
+georgetown,Georgetown University,131496,DC,private,test_required_private,false,true,true,required
+stanford,Stanford University,243744,CA,private,test_optional_rea_private,false,true,true,required
+columbia,Columbia University,190150,NY,private,test_optional_ed_private,true,false,false,optional
+cornell,Cornell University,190415,NY,private,test_optional_ed_private,true,false,false,required
+nyu,New York University,193900,NY,private,test_optional_ed_private,true,false,false,optional
+uc-berkeley,"University of California, Berkeley",110635,CA,public,test_blind_uc,false,false,false,blind
+ucla,"University of California, Los Angeles",110662,CA,public,test_blind_uc,false,false,false,blind
+uc-san-diego,"University of California, San Diego",110680,CA,public,test_blind_uc,false,false,false,blind
+umich,University of Michigan-Ann Arbor,170976,MI,public,public_flagship,true,true,false,optional
+uva,University of Virginia,234076,VA,public,public_flagship,true,true,false,optional
+georgia-tech,Georgia Institute of Technology,139755,GA,public,public_flagship,false,true,false,required
+williams,Williams College,168342,MA,private,top_lac_ed,true,false,false,optional

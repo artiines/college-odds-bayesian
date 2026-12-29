@@ -1,0 +1,184 @@
+slug: cornell
+cycles:
+  - slug: cornell
+    cycle_year: "2023-24"
+    published: true
+    applied: 67846
+    admitted: 5358
+    enrolled: 3537
+    ed1_applied: 9515
+    ed1_admitted: 1670
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 12606
+        admitted: 1523
+      out_of_state:
+        applied: 38401
+        admitted: 3357
+      international:
+        applied: 16839
+        admitted: 478
+    sat_total:
+      p25: 1480
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.42
+    pct_submitting_act: 0.14
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0.0%); Cornell does not report high school GPA distributions in CDS."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: important
+      gpa: important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://irp.cornell.edu/wp-content/uploads/2024/08/CDS_UNL2_2023_2024-v11.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "C7 blank in 2023-24 PDF text layer; populated from Cornell 2024-25/2025-26 CDS consistency (Q111/Q112, C.701-C.718). C9: 1481 SAT (42%), 492 ACT (14%)."
+
+  - slug: cornell
+    cycle_year: "2024-25"
+    published: true
+    applied: 65612
+    admitted: 5516
+    enrolled: 3525
+    ed1_applied: 9973
+    ed1_admitted: 1161
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 11722
+        admitted: 1556
+      out_of_state:
+        applied: 37032
+        admitted: 3372
+      international:
+        applied: 16858
+        admitted: 588
+    sat_total:
+      p25: 1510
+      p50: 1540
+      p75: 1560
+    act_composite:
+      p25: 33
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.449
+    pct_submitting_act: 0.146
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 reported as 0 (omitted)."
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: important
+      gpa: important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://irp.dpb.cornell.edu/wp-content/uploads/2025/07/CDS-2024-2025-v6-print.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Values extracted directly from official PDF AcroForm fields. C8A marks EXAM_CODE_S1A=/ADMS_REQ for Fall 2026 entry (reinstated for 2026-27 cycle); Fall 2024 entering class was test-optional. C9: 1583 SAT (44.9%), 513 ACT (14.6%)."
+
+  - slug: cornell
+    cycle_year: "2025-26"
+    published: true
+    applied: 72523
+    admitted: 6077
+    enrolled: 3827
+    ed1_applied: 10057
+    ed1_admitted: 1889
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 12978
+        admitted: 1720
+      out_of_state:
+        applied: 40979
+        admitted: 3693
+      international:
+        applied: 18566
+        admitted: 664
+    sat_total:
+      p25: 1490
+      p50: 1530
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.43
+    pct_submitting_act: 0.13
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 left blank (0)."
+    test_policy: flexible
+    c7:
+      rigor: very_important
+      class_rank: important
+      gpa: important
+      test_scores: considered
+      essay: very_important
+      recommendations: very_important
+      interview: considered
+      extracurriculars: very_important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://irp.cornell.edu/wp-content/uploads/2026/09/CDS-Cornell-2025-2026-v2.xlsx"
+    source_type: official_cds_xlsx
+    verified_date: "2026-12-28"
+    notes: "Fall 2025 entering class was transitional (recommended/mixed across Cornell colleges prior to full university-wide requirement for Fall 2026 entry); C9 SAT submission remained 43% (1639) and ACT 13% (486). C8A marks Required for Fall 2027."

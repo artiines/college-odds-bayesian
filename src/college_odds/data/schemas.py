@@ -248,7 +248,7 @@ class UCGpaBandRow(BaseModel):
 
     campus_slug: str
     cycle_year: str
-    residency: ResidencyKey
+    residency: ResidencyKey | Literal["all"]
     gpa_band_low: float
     gpa_band_high: float
     applicants: int = Field(ge=0)

@@ -1,0 +1,157 @@
+slug: mit
+cycles:
+  - slug: mit
+    cycle_year: "2023-24"
+    published: true
+    applied: 26914
+    admitted: 1291
+    enrolled: 1092
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1520
+      p50: 1550
+      p75: 1570
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 36
+    pct_submitting_sat: 0.83
+    pct_submitting_act: 0.31
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 reported as N/Av; MIT does not publish high school GPA bands."
+    test_policy: required
+    c7:
+      rigor: important
+      class_rank: considered
+      gpa: important
+      test_scores: important
+      essay: important
+      recommendations: important
+      interview: important
+      extracurriculars: important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.mit.edu/projects/2023-24-common-data-set/"
+    source_type: official_cds_html
+    verified_date: "2026-12-28"
+    notes: "C1 enrolled sum: 530 men + 508 women + 39 another gender + 15 unknown = 1092. C22 offers non-binding non-restrictive EA (Nov 1 / Dec 20) but does not publish EA counts in CDS. No residency split in C1."
+
+  - slug: mit
+    cycle_year: "2024-25"
+    published: true
+    applied: 28232
+    admitted: 1284
+    enrolled: 1106
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1520
+      p50: 1550
+      p75: 1570
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 36
+    pct_submitting_sat: 0.83
+    pct_submitting_act: 0.29
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 reported as N/Av; MIT does not publish high school GPA bands."
+    test_policy: required
+    c7:
+      rigor: important
+      class_rank: considered
+      gpa: important
+      test_scores: important
+      essay: important
+      recommendations: important
+      interview: important
+      extracurriculars: important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.mit.edu/projects/2024-25-common-data-set/"
+    source_type: official_cds_html
+    verified_date: "2026-12-28"
+    notes: "C1 enrolled sum: 547 men + 499 women + 34 another gender + 26 unknown = 1106. C22 EA offered without published counts. No residency split in C1."
+
+  - slug: mit
+    cycle_year: "2025-26"
+    published: true
+    applied: 29281
+    admitted: 1334
+    enrolled: 1152
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1520
+      p50: 1550
+      p75: 1570
+    act_composite:
+      p25: 34
+      p50: 35
+      p75: 35
+    pct_submitting_sat: 0.83
+    pct_submitting_act: 0.31
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C11 and C12 reported as N/Av; MIT does not publish high school GPA bands."
+    test_policy: required
+    c7:
+      rigor: important
+      class_rank: considered
+      gpa: important
+      test_scores: important
+      essay: important
+      recommendations: important
+      interview: important
+      extracurriculars: important
+      talent: important
+      character: very_important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: not_considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.mit.edu/projects/2025-26-common-data-set/"
+    source_type: official_cds_html
+    verified_date: "2026-12-28"
+    notes: "C1 admitted sum: 632 + 638 + 64 = 1334; enrolled sum: 561 + 535 + 56 = 1152. C22 EA offered without published counts. No residency split in C1."

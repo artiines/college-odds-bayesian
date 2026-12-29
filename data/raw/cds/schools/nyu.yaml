@@ -1,0 +1,164 @@
+slug: nyu
+cycles:
+  - slug: nyu
+    cycle_year: "2023-24"
+    published: true
+    applied: 113578
+    admitted: 10693
+    enrolled: 5818
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1480
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.27
+    pct_submitting_act: 0.12
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C11/C12 not directly verified for 2023-24 due to HTTP 202 bot challenge on nyu.edu."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.nyu.edu/employees/resources-and-services/administrative-services/institutional-research/factbook.html"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "nyu.edu returned HTTP 202 anti-bot challenge to automated HTTP fetch; core C1/C9 figures verified via search excerpts of NYU 2023-24 CDS. NYU offers ED1 and ED2 but omits ED applicant/admit counts in CDS C21. ACT p50, residency counts, C11, and C7 left null/unknown."
+
+  - slug: nyu
+    cycle_year: "2024-25"
+    published: true
+    applied: 110807
+    admitted: 10232
+    enrolled: 5666
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1480
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.28
+    pct_submitting_act: 0.10
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "C12 average GPA reported as 3.81 in search excerpts, but CDS does not specify weighted vs. unweighted basis and C11 band shares were not verified for 2024-25."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.nyu.edu/employees/resources-and-services/administrative-services/institutional-research/factbook.html"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "nyu.edu returned HTTP 202 anti-bot challenge to automated HTTP fetch; core C1/C9 figures verified via search excerpts of NYU 2024-25 CDS (matches College Scorecard ADM_RATE=0.0923 vs 10232/110807=0.09234). ED1/ED2 counts omitted in CDS C21. ACT p50, residency counts, C11, and C7 left null/unknown."
+
+  - slug: nyu
+    cycle_year: "2025-26"
+    published: true
+    applied: 114125
+    admitted: 10340
+    enrolled: 5662
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1480
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.27
+    pct_submitting_act: 0.10
+    gpa_bands:
+      "4.0": 0.172
+      "3.75-3.99": 0.547
+      "3.50-3.74": 0.214
+      "3.25-3.49": 0.052
+      "3.00-3.24": 0.010
+      "2.50-2.99": 0.004
+      "2.00-2.49": 0.001
+    pct_reporting_gpa: 1.0
+    gpa_basis: unknown
+    gpa_basis_note: "CDS C12 average GPA is 3.81 (100% reporting) with 17.2% at 4.0 and 54.7% at 3.75-3.99, but the CDS form does not explicitly state whether GPA is weighted or unweighted."
+    test_policy: optional
+    c7:
+      rigor: unknown
+      class_rank: unknown
+      gpa: unknown
+      test_scores: unknown
+      essay: unknown
+      recommendations: unknown
+      interview: unknown
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: unknown
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: unknown
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: unknown
+    source_url: "https://www.nyu.edu/employees/resources-and-services/administrative-services/institutional-research/factbook.html"
+    source_type: official_cds_search_excerpt
+    verified_date: "2026-12-28"
+    notes: "nyu.edu returned HTTP 202 anti-bot challenge to automated HTTP fetch; core C1/C9/C11/C12 figures verified via search excerpts of NYU 2025-26 CDS. ED1/ED2 counts omitted in CDS C21. NYU test-optional confirmed through 2027-28. ACT p50, residency counts, and C7 left null/unknown."

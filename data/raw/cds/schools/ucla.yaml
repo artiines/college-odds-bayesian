@@ -1,0 +1,166 @@
+slug: ucla
+cycles:
+  - slug: ucla
+    cycle_year: "2023-24"
+    published: true
+    applied: 145910
+    admitted: 12737
+    enrolled: 6587
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Official UCLA first-year profile page publishes quartiles (unweighted GPA 3.95-4.00, median 4.00; fully weighted 4.37-4.74, median 4.57) rather than CDS C11 band shares; CDS PDF link on apb.ucla.edu returned 404."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: unknown
+      gpa: very_important
+      test_scores: not_considered
+      essay: unknown
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: not_considered
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: not_considered
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: not_considered
+    source_url: "https://admission.ucla.edu/apply/first-year/first-year-profile/2023"
+    source_type: official_admissions_profile_html
+    verified_date: "2026-12-28"
+    notes: "Extracted directly from official UCLA Undergraduate Admission Fall 2023 First-Year Profile HTML. UC system is test-free (blind). Residency counts and C11 band shares not reported on this profile page."
+
+  - slug: ucla
+    cycle_year: "2024-25"
+    published: true
+    applied: 146276
+    admitted: 13114
+    enrolled: 6613
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Official UCLA first-year profile page publishes quartiles (unweighted GPA 3.95-4.00, median 4.00; fully weighted 4.42-4.76, median 4.60) rather than CDS C11 band shares."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: unknown
+      gpa: very_important
+      test_scores: not_considered
+      essay: unknown
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: not_considered
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: not_considered
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: not_considered
+    source_url: "https://admission.ucla.edu/apply/first-year/first-year-profile/2024"
+    source_type: official_admissions_profile_html
+    verified_date: "2026-12-28"
+    notes: "Extracted directly from official UCLA Undergraduate Admission Fall 2024 First-Year Profile HTML. Matches College Scorecard ADM_RATE=0.0897 (13114/146276=0.08965). UC system is test-free (blind)."
+
+  - slug: ucla
+    cycle_year: "2025-26"
+    published: true
+    applied: 145085
+    admitted: 13659
+    enrolled: 6553
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 89350
+        admitted: 8589
+      out_of_state:
+        applied: 31573
+        admitted: 3544
+      international:
+        applied: 24137
+        admitted: 1526
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Official UCLA first-year profile page publishes quartiles (unweighted GPA 3.95-4.00, median 4.00; fully weighted 4.44-4.78, median 4.61) rather than CDS C11 band shares."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: unknown
+      gpa: very_important
+      test_scores: not_considered
+      essay: unknown
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: unknown
+      talent: unknown
+      character: unknown
+      first_gen: unknown
+      alumni: not_considered
+      geographic_residence: unknown
+      state_residency: unknown
+      religious_affiliation: not_considered
+      volunteer: unknown
+      work_experience: unknown
+      demonstrated_interest: not_considered
+    source_url: "https://admission.ucla.edu/apply/first-year/first-year-profile/2025"
+    source_type: official_admissions_profile_html
+    verified_date: "2026-12-28"
+    notes: "Core C1/GPA totals extracted directly from official UCLA Fall 2025 First-Year Profile HTML. Residency admit counts (8589 / 3544 / 1526 = 13659 total admits) cross-checked against UCOP Nonresident Admission report; residency applied counts verified from UCOP Fall 2025 admissions summaries."

@@ -1,0 +1,197 @@
+slug: uc-san-diego
+cycles:
+  - slug: uc-san-diego
+    cycle_year: "2023-24"
+    published: true
+    applied: 130845
+    admitted: 32403
+    enrolled: 7007
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 84933
+        admitted: 20819
+      out_of_state:
+        applied: 23972
+        admitted: 7651
+      international:
+        applied: 21940
+        admitted: 3933
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands:
+      "4.0": 0.302
+      "3.75-3.99": 0.519
+      "3.50-3.74": 0.155
+      "3.25-3.49": 0.022
+      "3.00-3.24": 0.002
+    pct_reporting_gpa: 0.96
+    gpa_basis: unweighted_4.0
+    gpa_basis_note: "CDS C11 on 4.0 scale (30.2% at 4.0, 51.9% at 3.75-3.99) with C12 mean 3.90 (96% reporting); consistent with UC unweighted CDS reporting."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: considered
+      gpa: very_important
+      test_scores: not_considered
+      essay: very_important
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: important
+      talent: important
+      character: important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: important
+      religious_affiliation: not_considered
+      volunteer: important
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.ucsd.edu/stats/undergrad/CDS_UCSD_2023_20242.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official UC San Diego CDS PDF. Test-free (C8: Not considered for admission, even if submitted). No ED or EA offered."
+
+  - slug: uc-san-diego
+    cycle_year: "2024-25"
+    published: true
+    applied: 134455
+    admitted: 35989
+    enrolled: 7330
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 88418
+        admitted: 22984
+      out_of_state:
+        applied: 24216
+        admitted: 8109
+      international:
+        applied: 21821
+        admitted: 4896
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands:
+      "4.0": 0.273
+      "3.75-3.99": 0.525
+      "3.50-3.74": 0.172
+      "3.25-3.49": 0.030
+    pct_reporting_gpa: 0.96
+    gpa_basis: unweighted_4.0
+    gpa_basis_note: "CDS C11 on 4.0 scale (27.3% at 4.0, 52.5% at 3.75-3.99) with C12 mean 3.90 (96% reporting)."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: considered
+      gpa: very_important
+      test_scores: not_considered
+      essay: very_important
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: important
+      talent: important
+      character: important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: important
+      religious_affiliation: not_considered
+      volunteer: important
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.ucsd.edu/stats/undergrad/CDS_2024-2025_Final3.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official UC San Diego CDS PDF. Test-free (blind). No ED or EA offered."
+
+  - slug: uc-san-diego
+    cycle_year: "2025-26"
+    published: true
+    applied: 136750
+    admitted: 39054
+    enrolled: 7801
+    ed1_applied: null
+    ed1_admitted: null
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 87584
+        admitted: 21677
+      out_of_state:
+        applied: 24912
+        admitted: 9881
+      international:
+        applied: 24254
+        admitted: 7496
+    sat_total:
+      p25: null
+      p50: null
+      p75: null
+    act_composite:
+      p25: null
+      p50: null
+      p75: null
+    pct_submitting_sat: null
+    pct_submitting_act: null
+    gpa_bands:
+      "4.0": 0.31
+      "3.75-3.99": 0.54
+      "3.50-3.74": 0.13
+      "3.25-3.49": 0.02
+    pct_reporting_gpa: 0.94
+    gpa_basis: unweighted_4.0
+    gpa_basis_note: "CDS C11 on 4.0 scale (31% at 4.0, 54% at 3.75-3.99) with C12 mean 3.88 (94% reporting)."
+    test_policy: blind
+    c7:
+      rigor: very_important
+      class_rank: considered
+      gpa: very_important
+      test_scores: not_considered
+      essay: very_important
+      recommendations: not_considered
+      interview: not_considered
+      extracurriculars: important
+      talent: important
+      character: important
+      first_gen: considered
+      alumni: not_considered
+      geographic_residence: considered
+      state_residency: important
+      religious_affiliation: not_considered
+      volunteer: important
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://ir.ucsd.edu/stats/undergrad/CDS-2025-2026-Final4.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Official UC San Diego CDS PDF. Test-free (blind). No ED or EA offered."

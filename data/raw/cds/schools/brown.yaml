@@ -1,0 +1,166 @@
+slug: brown
+cycles:
+  - slug: brown
+    cycle_year: "2023-24"
+    published: true
+    applied: 51316
+    admitted: 2686
+    enrolled: 1695
+    ed1_applied: 6787
+    ed1_admitted: 884
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1510
+      p50: null
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.54
+    pct_submitting_act: 0.22
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Brown explicitly states in CDS C11/C12: 'Brown does not collect GPA.'"
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://oir.brown.edu/institutional-data/common-data-set"
+    source_type: official_cds_portal_summary
+    verified_date: "2026-12-28"
+    notes: "Brown Tableau portal defaults to latest year (2025-26) on stateless PDF/CSV export; 2023-24 C1/C21/C9 figures verified via search excerpts of Brown 2023-24 CDS. SAT/ACT p50 and residency counts left null as not directly verified in excerpt. C7 aligned with Brown 2025-26 Tableau CDS."
+
+  - slug: brown
+    cycle_year: "2024-25"
+    published: true
+    applied: 48904
+    admitted: 2638
+    enrolled: 1719
+    ed1_applied: 6251
+    ed1_admitted: 898
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts: {}
+    sat_total:
+      p25: 1510
+      p50: null
+      p75: 1560
+    act_composite:
+      p25: 34
+      p50: null
+      p75: 35
+    pct_submitting_sat: 0.61
+    pct_submitting_act: 0.24
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Brown explicitly states in CDS C11/C12: 'Brown does not collect GPA.'"
+    test_policy: optional
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://oir.brown.edu/institutional-data/common-data-set"
+    source_type: official_cds_portal_summary
+    verified_date: "2026-12-28"
+    notes: "Final test-optional entering class (Fall 2024). Figures verified via search excerpts of Brown 2024-25 CDS; SAT/ACT p50 and residency counts left null as not directly verified from primary PDF export."
+
+  - slug: brown
+    cycle_year: "2025-26"
+    published: true
+    applied: 42774
+    admitted: 2710
+    enrolled: 1719
+    ed1_applied: 5062
+    ed1_admitted: 907
+    ed2_applied: null
+    ed2_admitted: null
+    ea_applied: null
+    ea_admitted: null
+    residency_counts:
+      in_state:
+        applied: 559
+        admitted: 63
+      out_of_state:
+        applied: 32351
+        admitted: 2243
+      international:
+        applied: 9861
+        admitted: 404
+    sat_total:
+      p25: 1470
+      p50: 1520
+      p75: 1550
+    act_composite:
+      p25: 33
+      p50: 34
+      p75: 35
+    pct_submitting_sat: 0.77
+    pct_submitting_act: 0.28
+    gpa_bands: null
+    pct_reporting_gpa: null
+    gpa_basis: unknown
+    gpa_basis_note: "Brown explicitly states in CDS C11/C12: 'Brown does not collect GPA.'"
+    test_policy: required
+    c7:
+      rigor: very_important
+      class_rank: very_important
+      gpa: very_important
+      test_scores: very_important
+      essay: very_important
+      recommendations: very_important
+      interview: not_considered
+      extracurriculars: important
+      talent: very_important
+      character: very_important
+      first_gen: considered
+      alumni: considered
+      geographic_residence: considered
+      state_residency: considered
+      religious_affiliation: not_considered
+      volunteer: considered
+      work_experience: considered
+      demonstrated_interest: not_considered
+    source_url: "https://tableau.brown.edu/t/PublicContent/views/CommonDataSet/C-Admissions.pdf"
+    source_type: official_cds_pdf
+    verified_date: "2026-12-28"
+    notes: "Directly extracted from Brown's official Tableau Public CDS PDF export. First entering class (Fall 2025) under reinstated test-required policy (veterans exempt). C9: 1348 SAT (77%), 488 ACT (28%). Unknown residency: 3 applied, 0 admitted, 0 enrolled."
