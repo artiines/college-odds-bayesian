@@ -1,0 +1,10 @@
+.venv/
+.superpowers/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+*.zip
+web/node_modules/
+web/dist/
+.ipynb_checkpoints/

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "college-odds-bayesian"
+version = "0.1.0"
+description = "Hierarchical Bayesian college acceptance estimator using PyMC and ArviZ."
+requires-python = ">=3.12"
+dependencies = [
+    "pymc",
+    "arviz",
+    "pytensor",
+    "pydantic>=2.7",
+    "pyyaml",
+    "pandas",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pyarrow",
+    "requests",
+    "jupyter",
+    "nbconvert",
+    "ipykernel",
+    "pytest",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
