@@ -30,6 +30,13 @@ Key numerical design choices for smooth, fast NUTS sampling on PyTensor/NumbaLin
    (ED/EA + RD) and a residency split (in-state/OOS/intl), each ``BetaBinomial`` row is
    weighted by ``0.5`` via ``pm.Potential`` so every school-cycle contributes 1x total
    applicant log-likelihood weight rather than 2x.
+7. Non-submitter centering (``m=0``): standardized SAT scores ``z_test`` are centered at the
+   national reference mean (1050), not each school's applicant pool mean (``mu_test``).
+   For non-blind test-optional schools, ``eta_m0`` anchors at
+   ``beta_test * mu_test + delta_miss`` so ``delta_miss`` represents a mild omission
+   adjustment relative to the school's mean applicant score rather than an implied ~1018 SAT.
+   Test-blind schools keep ``test_used=0`` (zero ``beta_test`` gradient) and test-required
+   schools keep ``p_sub=1`` (zero ``delta_miss`` gradient).
 """
 
 from __future__ import annotations
@@ -933,7 +940,10 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
 
         base_eta = alpha[:, :, None] + beta_gpa[:, None, None] * z_gpa_stk
         test_term = test_used_t[:, :, None] * beta_test[:, None, None] * z_test_stk
-        miss_term = miss_active_t[:, :, None] * delta_miss[:, :, None]
+        miss_term = (
+            test_used_t[:, :, None] * beta_test[:, None, None] * mu_test[:, None, None]
+            + miss_active_t[:, :, None] * delta_miss[:, :, None]
+        )
         n_cells = S * T
         n_quad_pts = z1_q.size
 
