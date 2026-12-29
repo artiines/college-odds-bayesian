@@ -1002,13 +1002,13 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
             p_sub_marg = p_sub_flat[marginal_cells]
             p_node_avg = p_sub_marg * p_m1_avg + (1.0 - p_sub_marg) * p_m0_avg
             w_all_marg = w_q_t[None, :] * p_node_avg
+            w_sub_marg = w_q_t[None, :] * p_sub_marg * p_m1_avg
 
             cell_pos = {int(c): i for i, c in enumerate(marginal_cells.tolist())}
 
             # Smooth conditional enrolled SAT quantile CDF likelihood (m=1 submitters)
             if sat25_idx.size > 0 or sat50_idx.size > 0 or sat75_idx.size > 0:
                 h_sat = 0.09
-                w_sub_marg = w_q_t[None, :] * p_sub_marg * p_m1_avg
                 w_sub_norm = w_sub_marg / (pt.sum(w_sub_marg, axis=-1, keepdims=True) + 1e-12)
                 z_test_marg = pt.reshape(z_test_stk, (n_cells, n_quad_pts))[marginal_cells]
 
@@ -1035,7 +1035,7 @@ def build_pymc_model(data: PreparedModelData, config: ModelConfig) -> pm.Model:
             # Submitted-score fraction likelihood for optional / flexible schools
             if sub_idx.size > 0:
                 sub_pos = np.asarray([cell_pos[int(c)] for c in sub_idx], dtype="int64")
-                p_sub_given_admit = pt.sum(w_all_marg[sub_pos] * p_sub_marg[sub_pos], axis=-1) / (
+                p_sub_given_admit = pt.sum(w_sub_marg[sub_pos], axis=-1) / (
                     pt.sum(w_all_marg[sub_pos], axis=-1) + 1e-12
                 )
                 policy_flat = data.policy_code.ravel()[sub_idx]

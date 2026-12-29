@@ -721,3 +721,119 @@ def test_dual_split_effective_weight_is_1x_and_missing_act_is_masked() -> None:
     assert np.allclose(table["bb_lik_weight"][single_sel], 1.0)
     assert float(np.sum(table["bb_lik_weight"][dual_sel] * table["bb_n"][dual_sel])) == pytest.approx(10000.0)
     assert float(np.sum(table["bb_lik_weight"][single_sel] * table["bb_n"][single_sel])) == pytest.approx(10000.0)
+
+
+def test_pct_submitting_obs_matches_exact_bayes_rule() -> None:
+    """Regression test: P(m=1|admit) must equal E[p_sub*p_m1] / E[p_sub*p_m1 + (1-p_sub)*p_m0]."""
+    from scipy.special import expit, ndtr
+    from scipy.stats import norm
+
+    from college_odds.model.transforms import make_bivariate_quadrature
+
+    reg = [
+        SchoolRegistryEntry(
+            slug="opt-only",
+            name="Optional Only U",
+            unitid=300001,
+            state="NY",
+            control="private",
+            archetype="test_optional_ed_private",
+            offers_ed=False,
+            offers_ea=False,
+            is_restrictive_ea=False,
+            announced_2026_27_test_policy="optional",
+        )
+    ]
+    nc_df = pd.DataFrame(
+        [{"UNITID": 300001, "ADM_RATE": 0.14, "SAT_AVG": 1460.0, "sat_total_50": 1460.0}]
+    )
+    sc_df = pd.DataFrame(
+        [
+            {
+                "slug": "opt-only",
+                "control": "private",
+                "residency_applies": False,
+                "cycle_year": "2025-26",
+                "published": True,
+                "applied": 10000,
+                "admitted": 1400,
+                "sat_p25": 1400.0,
+                "sat_p50": 1460.0,
+                "sat_p75": 1520.0,
+                "pct_submitting_sat": 0.40,
+                "pct_submitting_act": 0.15,
+                "gpa_basis": "unknown",
+                "c11_masked": True,
+                "test_policy": "optional",
+                "scorecard_adm_rate": 0.14,
+                "scorecard_sat_50": 1460.0,
+            }
+        ]
+    )
+    data = prepare_model_data(sc_df, nc_df, reg)
+    cfg = ModelConfig(n_quad=7, rho_pool=0.55)
+    model = build_pymc_model(data, cfg)
+
+    pt_eval = dict(model.initial_point())
+    # Force strongly negative delta_miss so p_m1 and p_m0 diverge sharply.
+    pt_eval["delta_miss_raw"] = np.array([[-3.5]], dtype="float64")
+    pt_eval["mu_miss"] = np.array(-0.15, dtype="float64")
+    pt_eval["kappa0"] = np.array(0.20, dtype="float64")
+    if "kappa1_interval__" in pt_eval:
+        pt_eval["kappa1_interval__"] = np.array(0.0, dtype="float64")
+    elif "kappa1_lowerbound__" in pt_eval:
+        pt_eval["kappa1_lowerbound__"] = np.array(0.4, dtype="float64")
+
+    # Extract deterministic values evaluated at pt_eval via value_vars replacement (no random draws).
+    det_outs = model.replace_rvs_by_values(
+        [
+            model["alpha"],
+            model["beta_gpa"],
+            model["beta_test"],
+            model["delta_miss"],
+            model["sigma_h"],
+            model["mu_gpa"],
+            model["mu_test"],
+            model["kappa0"],
+            model["kappa1"],
+        ]
+    )
+    det_fn = model.compile_fn(
+        det_outs,
+        inputs=model.value_vars,
+        point_fn=True,
+        on_unused_input="ignore",
+    )
+    alpha_v, bg_v, bt_v, dm_v, sh_v, mug_v, mut_v, k0_v, k1_v = det_fn(pt_eval)
+    alpha_s = float(np.asarray(alpha_v)[0, 0])
+    bg_s = float(np.asarray(bg_v)[0])
+    bt_s = float(np.asarray(bt_v)[0])
+    dm_s = float(np.asarray(dm_v)[0, 0])
+    sh_s = float(np.asarray(sh_v)[0])
+    mug_s = float(np.asarray(mug_v)[0])
+    mut_s = float(np.asarray(mut_v)[0])
+    k0_s = float(np.asarray(k0_v))
+    k1_s = float(np.asarray(k1_v))
+    assert dm_s < -0.9
+
+    z1, z2, log_w = make_bivariate_quadrature(cfg.rho_pool, cfg.n_quad)
+    w_q = np.exp(log_w)
+    zg = mug_s + 0.60 * z1
+    zt = mut_s + 0.60 * z2
+    denom = float(np.sqrt(1.0 + sh_s * sh_s))
+    p_sub = expit(k0_s + k1_s * (zt - float(data.q_bench[0, 0])))
+    p_m1 = ndtr((alpha_s + bg_s * zg + bt_s * zt) / denom)
+    p_m0 = ndtr((alpha_s + bg_s * zg + bt_s * mut_s + dm_s) / denom)
+    p_node = p_sub * p_m1 + (1.0 - p_sub) * p_m0
+
+    exact_bayes = float(np.sum(w_q * p_sub * p_m1) / np.sum(w_q * p_node))
+    buggy_expr = float(np.sum(w_q * p_node * p_sub) / np.sum(w_q * p_node))
+    assert abs(exact_bayes - buggy_expr) > 0.05
+
+    obs_rv = model.named_vars["pct_submitting_obs"]
+    logp_fn = model.compile_logp(vars=[obs_rv])
+    actual_lp = float(logp_fn(pt_eval))
+    expected_lp = float(norm.logpdf(0.55, loc=exact_bayes, scale=0.08))
+    buggy_lp = float(norm.logpdf(0.55, loc=buggy_expr, scale=0.08))
+    assert actual_lp == pytest.approx(expected_lp, abs=1e-8)
+    assert abs(actual_lp - buggy_lp) > 0.5

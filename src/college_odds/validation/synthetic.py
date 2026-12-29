@@ -1174,7 +1174,7 @@ def run_synthetic_recovery(
             draws=400,
             tune=400,
             chains=2,
-            target_accept=0.92,
+            target_accept=0.95,
             random_seed=seed,
         )
 
@@ -1269,7 +1269,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--tune", type=int, default=400)
     parser.add_argument("--chains", type=int, default=2)
     parser.add_argument("--n-quad", type=int, default=11)
-    parser.add_argument("--target-accept", type=float, default=0.92)
+    parser.add_argument("--target-accept", type=float, default=0.95)
     parser.add_argument("--seed", type=int, default=123)
     parser.add_argument("--n-applicants", type=int, default=12000)
     parser.add_argument("--output", type=Path, default=Path("artifacts/validation_synthetic.json"))
