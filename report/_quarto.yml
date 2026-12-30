@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: dist
+
+website:
+  title: "Hierarchical Bayesian College Acceptance Study"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Methodology Report
+      - href: ../notebooks/01_data_and_eda.ipynb
+        text: "01 Data & EDA"
+      - href: ../notebooks/02_model_and_priors.ipynb
+        text: "02 Model & Priors"
+      - href: ../notebooks/03_validation_and_sensitivity.ipynb
+        text: "03 Validation"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-fold: true
+    math: katex
