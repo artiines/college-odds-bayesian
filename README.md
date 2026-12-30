@@ -4,7 +4,7 @@ An end-to-end Bayesian modeling, data-auditing, and validation study estimating 
 
 Rather than reporting a fake point percentage, the model propagates parameter uncertainty, strategic test-optional submission selection, unobserved holistic variance (`sigma_h`), missing-data masking, and prior sensitivity.
 
-> **Web UI status:** Static JSON artifacts (`web/public/data/*.json`, `< 2 MB` gzipped) and Python parity fixtures are exported and ready. The scrolling editorial web interface in `web/` is planned as **Task 10** (see commands below).
+> **Web UI status:** Static scrolling editorial web page built in `web/` (vanilla ES modules + hand-crafted SVG + Vite), reading exported JSON artifacts from `web/public/data/*.json` (`< 2 MB` gzipped) with verified Python↔JS parity tests.
 
 ## What This Project Demonstrates
 
@@ -83,8 +83,8 @@ python -m venv .venv
 .\.venv\Scripts\pytest -v
 ```
 
-### Upcoming Editorial Web Interface (`web/`, Task 10)
-Once Task 10 lands, the static scrolling editorial site will read directly from `web/public/data/` with Python↔JS parity checks:
+### Editorial Web Interface (`web/`)
+The static scrolling editorial page reads directly from `web/public/data/` with Python↔JS parity checks:
 
 ```powershell
 cd web

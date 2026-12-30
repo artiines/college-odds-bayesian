@@ -1,0 +1,15 @@
+{
+  "name": "college-odds-bayesian-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --strictPort --port 4173",
+    "test:parity": "node --test tests/parity.test.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
