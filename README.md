@@ -4,7 +4,9 @@ An end-to-end Bayesian modeling, data-auditing, and validation study estimating 
 
 Rather than reporting a fake point percentage, the model propagates parameter uncertainty, strategic test-optional submission selection, unobserved holistic variance (`sigma_h`), missing-data masking, and prior sensitivity.
 
-> **Web UI status:** Static scrolling editorial web page built in `web/` (vanilla ES modules + hand-crafted SVG + Vite), reading exported JSON artifacts from `web/public/data/*.json` (`< 2 MB` gzipped) with verified Python↔JS parity tests.
+> **Live site:** https://artiines.github.io/college-odds-bayesian/  
+> **Live methodology report:** https://artiines.github.io/college-odds-bayesian/report/  
+> **Web UI status:** Static scrolling editorial web page built in `web/` (vanilla ES modules + hand-crafted SVG + Vite), reading exported JSON artifacts from `web/public/data/*.json` (`< 2 MB` gzipped) with verified Python↔JS parity tests, auto-deployed via GitHub Pages.
 
 ## What This Project Demonstrates
 
