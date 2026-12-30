@@ -381,8 +381,8 @@ export function mountValidation({ root, data }) {
         <span class="num">43</span> to <span class="num">2</span>. Overall recovery covers
         <span class="num">${(syn.metrics.overall.coverage_90 * 100).toFixed(1)}%</span> at 90% CI
         (<span class="num">${syn.metrics.overall.n_params}</span> core tracked params;
-        <span class="num">${(syn.all_canonical_metrics.overall.coverage_90 * 100).toFixed(1)}%</span> across
-        <span class="num">${syn.all_canonical_metrics.overall.n_params}</span> canonical slices;
+        <span class="num">${(syn.all_canonical_metrics_active_only.overall.coverage_90 * 100).toFixed(1)}%</span> across
+        <span class="num">${syn.all_canonical_metrics_active_only.overall.n_params}</span> active canonical slices;
         <span class="num">${syn.diagnostics.n_divergences}</span> divergences,
         <code>max_rhat = ${syn.diagnostics.max_rhat.toFixed(3)}</code>), while revealing an unmasked
         compensating slope tilt (<code>beta_gpa +0.229</code>, <code>beta_test -0.238</code>).
