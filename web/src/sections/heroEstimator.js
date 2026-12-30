@@ -434,10 +434,13 @@ export function mountHeroEstimator({ root, data, getState, updateState, onInspec
     for (const row of sorted) {
       const school = schoolBySlug.get(row.slug);
       const isSelected = row.slug === selectedSlug;
+      const item = document.createElement("div");
+      item.className = "school-row-item";
+      item.setAttribute("role", "listitem");
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "school-row-btn";
-      btn.setAttribute("role", "listitem");
       btn.setAttribute("aria-pressed", String(isSelected));
       btn.setAttribute(
         "aria-label",
@@ -480,7 +483,8 @@ export function mountHeroEstimator({ root, data, getState, updateState, onInspec
         updateState({ selectedSlug: row.slug });
       });
 
-      rowsEl.appendChild(btn);
+      item.appendChild(btn);
+      rowsEl.appendChild(item);
     }
 
     // Focus readout strip

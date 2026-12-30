@@ -137,11 +137,12 @@ function buildPairedWhiskerSvg(rows) {
 
 export function mountSensitivity({ root, data, getState, updateState }) {
   const { constants, schools, baselineDraws } = data;
-  let activeOat = "baseline";
+  let loadedOat = "baseline";
+  let requestedOat = "baseline";
+  let failedOat = null;
   let activeOatDraws = baselineDraws;
   let sigmaMult = 1.0;
   let loadStatus = "Using cached baseline posterior draws.";
-  let loadError = null;
   let reqSeq = 0;
 
   root.innerHTML = `
@@ -253,45 +254,67 @@ export function mountSensitivity({ root, data, getState, updateState }) {
   });
 
   retryBtn.addEventListener("click", () => {
-    selectOat(activeOat);
+    selectOat(failedOat || loadedOat);
   });
+
+  function syncOatButtons() {
+    oatBtnsEl.querySelectorAll("[data-oat]").forEach((b) => {
+      const btnName = b.getAttribute("data-oat");
+      b.setAttribute("aria-pressed", String(btnName === loadedOat));
+      if (requestedOat !== loadedOat && btnName === requestedOat) {
+        b.setAttribute("aria-busy", "true");
+      } else {
+        b.removeAttribute("aria-busy");
+      }
+    });
+  }
 
   async function selectOat(name) {
     const cfg = constants.oat_configs.find((c) => c.name === name);
     if (!cfg) return;
-    activeOat = name;
-    loadError = null;
+    const loadedCfg = constants.oat_configs.find((c) => c.name === loadedOat) || constants.oat_configs[0];
+    const thisReq = ++reqSeq;
+    requestedOat = name;
+    failedOat = null;
     retryBtn.hidden = true;
-
-    oatBtnsEl.querySelectorAll("[data-oat]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-oat") === name));
-    });
+    statusEl.style.color = "";
 
     if (name === "baseline") {
+      loadedOat = "baseline";
       activeOatDraws = baselineDraws;
       loadStatus = "Using cached baseline posterior draws.";
+      chartMount.removeAttribute("aria-busy");
+      syncOatButtons();
       render(getState());
       return;
     }
 
-    const thisReq = ++reqSeq;
-    loadStatus = `Loading ${cfg.file}...`;
+    // Keep displayed draws, title, description, and deltas bound strictly to loadedOat until new draws arrive.
+    loadStatus = `Loading ${cfg.label} (${cfg.file})... chart still shows ${loadedCfg.label}.`;
     statusEl.textContent = loadStatus;
     chartMount.setAttribute("aria-busy", "true");
+    syncOatButtons();
 
     try {
       const draws = await loadOatDraws(name, constants, "./data");
-      if (thisReq !== reqSeq) return;
+      if (thisReq !== reqSeq || requestedOat !== name) return;
+      loadedOat = name;
       activeOatDraws = draws;
+      failedOat = null;
       loadStatus = `Loaded ${cfg.label} (${cfg.file}, cached in memory).`;
     } catch (err) {
-      if (thisReq !== reqSeq) return;
-      loadError = err.message || "Unable to load sensitivity sweep.";
-      loadStatus = `Error loading ${cfg.file}: ${loadError}`;
+      if (thisReq !== reqSeq || requestedOat !== name) return;
+      const errMsg = err.message || "Unable to load sensitivity sweep.";
+      failedOat = name;
+      requestedOat = loadedOat;
+      const currentCfg = constants.oat_configs.find((c) => c.name === loadedOat) || constants.oat_configs[0];
+      loadStatus = `Error loading ${cfg.label} (${cfg.file}): ${errMsg}. Showing ${currentCfg.label}.`;
+      statusEl.style.color = "var(--rust)";
       retryBtn.hidden = false;
     } finally {
       if (thisReq === reqSeq) {
         chartMount.removeAttribute("aria-busy");
+        syncOatButtons();
         render(getState());
       }
     }
@@ -303,8 +326,9 @@ export function mountSensitivity({ root, data, getState, updateState }) {
     schoolSelect.value = focused.slug;
     sigmaReadout.textContent = `${sigmaMult.toFixed(2)}\u00d7`;
     statusEl.textContent = loadStatus;
+    syncOatButtons();
 
-    const cfg = constants.oat_configs.find((c) => c.name === activeOat) || constants.oat_configs[0];
+    const cfg = constants.oat_configs.find((c) => c.name === loadedOat) || constants.oat_configs[0];
     chartTitle.textContent = `Baseline vs. ${cfg.label} (${sigmaMult.toFixed(2)}\u00d7 \u03c3_h)`;
     chartDesc.textContent = cfg.description;
 

@@ -647,6 +647,10 @@ input[type="range"] {
   gap: 0;
 }
 
+.school-row-item {
+  display: block;
+}
+
 .school-row-btn {
   display: grid;
   grid-template-columns: minmax(150px, 195px) minmax(240px, 1fr) minmax(175px, 235px);
