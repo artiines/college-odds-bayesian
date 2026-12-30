@@ -273,7 +273,7 @@
   </p>
   <figure>
     <img src="assets/synthetic_recovery.png" alt="Synthetic recovery coverage and bias">
-    <figcaption>Figure 4. Post-fix synthetic ground-truth 90% CrI coverage and bias across all 228 canonical parameters.</figcaption>
+    <figcaption>Figure 4. Post-fix synthetic ground-truth 90% CrI coverage and bias (121 core tracked params: cov90=85.1%; 228 all canonical slices: cov90=91.7%).</figcaption>
   </figure>
 
   <h2>4. Validation Results &amp; Disclosed Calibration Gaps</h2>
@@ -297,17 +297,26 @@
   </figure>
   <div class="callout rust">
     <strong>UCOP scope &amp; UCSD gap:</strong> Official UCOP exports publish marginal <code>residency="all"</code> tables
-    with <code>Unknown - Missing</code> GPA rows excluded (<code>4.7%–8.4%</code> below CDS across complete campus-cycles;
-    <code>-12.0%</code>/<code>-5.8%</code> on <code>uc-san-diego 2023-24</code> missing bottom 2 bands), <strong>NOT</strong>
+    with <code>Unknown - Missing</code> GPA rows excluded (applicants <code>4.7%–6.3%</code> below CDS
+    and admits <code>3.0%–8.4%</code> below CDS across the 8 complete campus-cycles;
+    <code>-12.0%</code> apps / <code>-5.8%</code> admits on
+    <code>uc-san-diego 2023-24</code> missing bottom 2 bands), <strong>NOT</strong>
     2D residency × GPA cross-tabs. Across all three cycles at <code>rigor_boost=+0.40</code>,
     <code>uc-san-diego</code> <code>4.00-4.40</code> is underpredicted by <code>-0.169</code> to <code>-0.191</code>.
   </div>
 
   <h2>5. MCMC Diagnostics &amp; Prior Sensitivity</h2>
   <p>
-    Hierarchical coupling between <code>mu_gpa</code> and <code>beta_gpa</code> (especially on test-blind UC campuses
-    without SAT anchors) creates slow inter-chain mixing. Notable high-<code>R-hat</code> baseline entries:
+    Hierarchical coupling between <code>mu_gpa</code> and <code>beta_gpa</code> creates slow inter-chain mixing across
+    <strong>12/15</strong> schools for <code>beta_gpa</code>
+    (<code>R-hat 1.055–1.227</code>, ESS <code>7.7–44.5</code>,
+    incl. <code>beta_gpa[uc-san-diego]</code>=1.085). Notable high-<code>R-hat</code> baseline entries:
     <code>mu_gpa[uc-berkeley]</code>=1.233 (ESS 8.3), <code>beta_gpa[uc-berkeley]</code>=1.227 (ESS 7.7), <code>rho_intl[uc-berkeley]</code>=1.098 (ESS 18.0), <code>beta_gpa[uva]</code>=1.096 (ESS 17.5), <code>beta_gpa[uc-san-diego]</code>=1.085 (ESS 24.1).
+    Across the 9-config OAT suite, convergence issues peak in
+    <code>kappa1_low</code> (<code>max_rhat=1.299</code>, ESS <code>5.4</code>),
+    <code>tau_miss_high</code> (<code>max_rhat=1.283</code>, ESS <code>5.7</code>),
+    <code>yield_disp_low</code> (<code>max_rhat=1.185</code>, ESS <code>10.3</code>),
+    and <code>kappa1_high</code> (<code>63</code> divergences).
   </p>
   <table>
     <thead>

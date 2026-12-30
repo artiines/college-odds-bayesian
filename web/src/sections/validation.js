@@ -326,9 +326,11 @@ function buildUcCalibrationSvg(rows, rigorBoost) {
         }, band.replace("0.00-", "<").replace("-4.40", "+")),
       );
 
+      const CYCLE_ORDER = ["2023-24", "2024-25", "2025-26"];
       const bandRows = filtered.filter((r) => r.campus_slug === slug && r.gpa_band === band);
       bandRows.forEach((r, cyIdx) => {
-        const ox = bx + (cyIdx - 1) * 9.5;
+        const slot = CYCLE_ORDER.indexOf(r.cycle_year);
+        const ox = bx + ((slot >= 0 ? slot : cyIdx) - 1) * 9.5;
         const missed = !r.covered_90;
         const col = missed ? COLORS.rust : COLORS.accent;
         const g = svgEl("g", { style: "cursor:pointer;" });
@@ -378,7 +380,10 @@ export function mountValidation({ root, data }) {
         <span class="num">-0.339</span> to <span class="num">-0.112</span> and divergences from
         <span class="num">43</span> to <span class="num">2</span>. Overall recovery covers
         <span class="num">${(syn.metrics.overall.coverage_90 * 100).toFixed(1)}%</span> at 90% CI
-        (<span class="num">${syn.diagnostics.n_divergences}</span> divergences,
+        (<span class="num">${syn.metrics.overall.n_params}</span> core tracked params;
+        <span class="num">${(syn.all_canonical_metrics.overall.coverage_90 * 100).toFixed(1)}%</span> across
+        <span class="num">${syn.all_canonical_metrics.overall.n_params}</span> canonical slices;
+        <span class="num">${syn.diagnostics.n_divergences}</span> divergences,
         <code>max_rhat = ${syn.diagnostics.max_rhat.toFixed(3)}</code>), while revealing an unmasked
         compensating slope tilt (<code>beta_gpa +0.229</code>, <code>beta_test -0.238</code>).
       </p>
@@ -482,10 +487,11 @@ export function mountValidation({ root, data }) {
         <p class="figure-note">
           <strong>Key miss:</strong> <code>uc-san-diego</code> in the <code>4.00-4.40</code> band is
           underpredicted by <span class="num">-0.169</span> to <span class="num">-0.191</span> across
-          all three cycles at <code>+0.40</code> rigor boost. In addition, UCOP totals sit roughly
-          <span class="num">4.7% to 8.4%</span> below CDS on complete cycles (and
-          <span class="num">-12.0%</span> applicants / <span class="num">-5.8%</span> admits on
-          <code>uc-san-diego 2023-24</code>) due to excluded missing-GPA rows and reporting cuts.
+          all three cycles at <code>+0.40</code> rigor boost. In addition, UCOP totals sit below CDS
+          by <span class="num">4.7%–6.3%</span> on applicants and <span class="num">3.0%–8.4%</span> on admits
+          across the 8 complete campus-cycles (and <span class="num">-12.0%</span> applicants /
+          <span class="num">-5.8%</span> admits on <code>uc-san-diego 2023-24</code>) due to excluded
+          missing-GPA rows and reporting cuts.
         </p>
       </div>
     </div>
@@ -499,9 +505,10 @@ export function mountValidation({ root, data }) {
             <tr><th>Metric</th><th class="num">Value</th><th>Honest context</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>max_rhat</code></td><td class="num">${diag.max_rhat.toFixed(3)}</td><td>Worst variable: <code>${escapeHtml(diag.worst_rhat_var)}</code>. Hierarchical coupling on test-blind UC campuses drives <code>mu_gpa[uc-berkeley]=1.233</code>, <code>beta_gpa[uc-berkeley]=1.227</code>, <code>rho_intl[uc-berkeley]=1.098</code>, <code>beta_gpa[uva]=1.096</code>, and <code>mu_gpa[uc-san-diego]=1.067</code>.</td></tr>
+            <tr><td><code>max_rhat</code></td><td class="num">${diag.max_rhat.toFixed(3)}</td><td>Worst variable: <code>${escapeHtml(diag.worst_rhat_var)}</code>. Baseline shows <code>beta_gpa</code> <code>R-hat &gt; 1.05</code> on <strong>12/15</strong> schools (<code>1.055–1.227</code>, ESS <code>7.7–44.5</code>, incl. <code>beta_gpa[uc-berkeley]=1.227</code>, <code>beta_gpa[uva]=1.096</code>, <code>beta_gpa[uc-san-diego]=1.085</code>), plus <code>mu_gpa[uc-berkeley]=1.233</code>, <code>rho_intl[uc-berkeley]=1.098</code>, and <code>mu_gpa[uc-san-diego]=1.067</code>.</td></tr>
             <tr><td><code>min_ess_bulk</code></td><td class="num">${diag.min_ess_bulk.toFixed(1)}</td><td>Worst variable: <code>${escapeHtml(diag.worst_ess_var)}</code> (2 chains, 700 draws, 800 tune, <code>target_accept=0.95</code>).</td></tr>
-            <tr><td><code>n_divergences</code></td><td class="num">${diag.n_divergences}</td><td>Baseline logs ${diag.n_divergences} divergences; <code>kappa1_high</code> logs 63 divergences under extreme submission-slope prior.</td></tr>
+            <tr><td><code>n_divergences</code></td><td class="num">${diag.n_divergences}</td><td>Baseline logs ${diag.n_divergences} divergences across 1,400 post-warmup draws.</td></tr>
+            <tr><td><code>OAT suite (9 configs)</code></td><td class="num">1.299</td><td>Worst sensitivity-sweep diagnostics: <code>kappa1_low</code> (<code>max_rhat=1.299</code>, ESS <code>5.4</code>), <code>tau_miss_high</code> (<code>max_rhat=1.283</code>, ESS <code>5.7</code>), <code>yield_disp_low</code> (<code>max_rhat=1.185</code>, ESS <code>10.3</code>), and <code>kappa1_high</code> (<code>63</code> divergences).</td></tr>
             <tr><td><code>min_bfmi</code></td><td class="num">${diag.min_bfmi.toFixed(3)}</td><td>Above 0.30 energy threshold; runtime ${(diag.elapsed_seconds / 60).toFixed(1)} min.</td></tr>
           </tbody>
         </table>

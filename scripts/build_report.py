@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import sys
+import warnings
 from pathlib import Path
 
 import arviz as az
@@ -316,20 +317,54 @@ def _build_index_html() -> Path:
     syn_d = synth["diagnostics"]
     syn_ac = synth["all_canonical_metrics"]["per_parameter"]
 
-    # Recompute exact worst R-hat entries from baseline NPZ
+    syn_core = synth["metrics"]["overall"]
+    syn_all = synth["all_canonical_metrics"]["overall"]
+
+    # Recompute exact worst R-hat entries and beta_gpa summary from baseline NPZ
     slugs = diag["school_slugs"]
     z = np.load(REPO_ROOT / "artifacts" / "idata_baseline.npz")
     chains = base_diag["config"]["chains"]
     draws = base_diag["config"]["draws"]
     high_rhats = []
-    for var in ("mu_gpa", "beta_gpa", "rho_intl", "alpha"):
-        arr = z[var].reshape((chains, draws) + z[var].shape[1:])
-        rh = az.rhat(arr)
-        es = az.ess(arr, method="bulk")
-        for ix in np.ndindex(np.shape(rh)):
-            if float(rh[ix]) > 1.05:
-                high_rhats.append((f"{var}[{slugs[ix[0]]}" + (f",{diag['cycle_years'][ix[1]]}]" if len(ix) > 1 else "]"), float(rh[ix]), float(es[ix])))
+    beta_gpa_high = []
+    beta_gpa_ucsd = None
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        for var in ("mu_gpa", "beta_gpa", "rho_intl", "alpha"):
+            arr = z[var].reshape((chains, draws) + z[var].shape[1:])
+            rh = az.rhat(arr)
+            es = az.ess(arr, method="bulk")
+            for ix in np.ndindex(np.shape(rh)):
+                rv, ev = float(rh[ix]), float(es[ix])
+                if var == "beta_gpa" and slugs[ix[0]] == "uc-san-diego":
+                    beta_gpa_ucsd = rv
+                if rv > 1.05:
+                    lbl = f"{var}[{slugs[ix[0]]}" + (f",{diag['cycle_years'][ix[1]]}]" if len(ix) > 1 else "]")
+                    high_rhats.append((lbl, rv, ev))
+                    if var == "beta_gpa":
+                        beta_gpa_high.append((slugs[ix[0]], rv, ev))
     high_rhats.sort(key=lambda t: -t[1])
+    beta_gpa_rmin = min(t[1] for t in beta_gpa_high)
+    beta_gpa_rmax = max(t[1] for t in beta_gpa_high)
+    beta_gpa_emin = min(t[2] for t in beta_gpa_high)
+    beta_gpa_emax = max(t[2] for t in beta_gpa_high)
+
+    uc_df = pd.read_parquet(REPO_ROOT / "data" / "processed" / "uc_validation.parquet")
+    uc_tot = uc_df.groupby(["campus_slug", "cycle_year"], as_index=False)[["applicants", "admits"]].sum()
+    uc_cnt = uc_df.groupby(["campus_slug", "cycle_year"], as_index=False)["gpa_band_low"].count().rename(columns={"gpa_band_low": "n_bands"})
+    uc_cmp = uc_tot.merge(uc_cnt, on=["campus_slug", "cycle_year"]).merge(
+        sc[["slug", "cycle_year", "applied", "admitted"]],
+        left_on=["campus_slug", "cycle_year"],
+        right_on=["slug", "cycle_year"],
+    )
+    uc_cmp["app_pct"] = (uc_cmp["applicants"] - uc_cmp["applied"]) / uc_cmp["applied"] * 100.0
+    uc_cmp["adm_pct"] = (uc_cmp["admits"] - uc_cmp["admitted"]) / uc_cmp["admitted"] * 100.0
+    uc_full = uc_cmp[uc_cmp["n_bands"] == 5]
+    uc_app_lo = abs(uc_full["app_pct"].max())
+    uc_app_hi = abs(uc_full["app_pct"].min())
+    uc_adm_lo = abs(uc_full["adm_pct"].max())
+    uc_adm_hi = abs(uc_full["adm_pct"].min())
+    uc_ucsd23 = uc_cmp[(uc_cmp["campus_slug"] == "uc-san-diego") & (uc_cmp["cycle_year"] == "2023-24")].iloc[0]
 
     diag_rows_html = "".join(
         f"<tr><td><code>{html.escape(name)}</code></td>"
@@ -468,7 +503,7 @@ def _build_index_html() -> Path:
   </p>
   <figure>
     <img src="assets/synthetic_recovery.png" alt="Synthetic recovery coverage and bias">
-    <figcaption>Figure 4. Post-fix synthetic ground-truth 90% CrI coverage and bias across all 228 canonical parameters.</figcaption>
+    <figcaption>Figure 4. Post-fix synthetic ground-truth 90% CrI coverage and bias ({syn_core['n_params']} core tracked params: cov90={syn_core['coverage_90']:.1%}; {syn_all['n_params']} all canonical slices: cov90={syn_all['coverage_90']:.1%}).</figcaption>
   </figure>
 
   <h2>4. Validation Results &amp; Disclosed Calibration Gaps</h2>
@@ -492,17 +527,26 @@ def _build_index_html() -> Path:
   </figure>
   <div class="callout rust">
     <strong>UCOP scope &amp; UCSD gap:</strong> Official UCOP exports publish marginal <code>residency="all"</code> tables
-    with <code>Unknown - Missing</code> GPA rows excluded (<code>4.7%–8.4%</code> below CDS across complete campus-cycles;
-    <code>-12.0%</code>/<code>-5.8%</code> on <code>uc-san-diego 2023-24</code> missing bottom 2 bands), <strong>NOT</strong>
+    with <code>Unknown - Missing</code> GPA rows excluded (applicants <code>{uc_app_lo:.1f}%–{uc_app_hi:.1f}%</code> below CDS
+    and admits <code>{uc_adm_lo:.1f}%–{uc_adm_hi:.1f}%</code> below CDS across the {len(uc_full)} complete campus-cycles;
+    <code>{uc_ucsd23['app_pct']:.1f}%</code> apps / <code>{uc_ucsd23['adm_pct']:.1f}%</code> admits on
+    <code>uc-san-diego 2023-24</code> missing bottom 2 bands), <strong>NOT</strong>
     2D residency × GPA cross-tabs. Across all three cycles at <code>rigor_boost=+0.40</code>,
     <code>uc-san-diego</code> <code>4.00-4.40</code> is underpredicted by <code>{ucsd_max_r:+.3f}</code> to <code>{ucsd_min_r:+.3f}</code>.
   </div>
 
   <h2>5. MCMC Diagnostics &amp; Prior Sensitivity</h2>
   <p>
-    Hierarchical coupling between <code>mu_gpa</code> and <code>beta_gpa</code> (especially on test-blind UC campuses
-    without SAT anchors) creates slow inter-chain mixing. Notable high-<code>R-hat</code> baseline entries:
+    Hierarchical coupling between <code>mu_gpa</code> and <code>beta_gpa</code> creates slow inter-chain mixing across
+    <strong>{len(beta_gpa_high)}/{len(slugs)}</strong> schools for <code>beta_gpa</code>
+    (<code>R-hat {beta_gpa_rmin:.3f}–{beta_gpa_rmax:.3f}</code>, ESS <code>{beta_gpa_emin:.1f}–{beta_gpa_emax:.1f}</code>,
+    incl. <code>beta_gpa[uc-san-diego]</code>={beta_gpa_ucsd:.3f}). Notable high-<code>R-hat</code> baseline entries:
     {", ".join(f"<code>{html.escape(p)}</code>={r:.3f} (ESS {e:.1f})" for p, r, e in high_rhats[:5])}.
+    Across the 9-config OAT suite, convergence issues peak in
+    <code>kappa1_low</code> (<code>max_rhat={diag['configs']['kappa1_low']['max_rhat']:.3f}</code>, ESS <code>{diag['configs']['kappa1_low']['min_ess_bulk']:.1f}</code>),
+    <code>tau_miss_high</code> (<code>max_rhat={diag['configs']['tau_miss_high']['max_rhat']:.3f}</code>, ESS <code>{diag['configs']['tau_miss_high']['min_ess_bulk']:.1f}</code>),
+    <code>yield_disp_low</code> (<code>max_rhat={diag['configs']['yield_disp_low']['max_rhat']:.3f}</code>, ESS <code>{diag['configs']['yield_disp_low']['min_ess_bulk']:.1f}</code>),
+    and <code>kappa1_high</code> (<code>{diag['configs']['kappa1_high']['n_divergences']}</code> divergences).
   </p>
   <table>
     <thead>
