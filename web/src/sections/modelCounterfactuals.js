@@ -273,7 +273,7 @@ export function mountModelCounterfactuals({ root, data, getState, updateState })
     const cf = evaluateCounterfactuals(baselineDraws, idx, school, baseProfile, constants);
     const cycleLabel =
       state.profile.cycle === "2026-27_forecast"
-        ? `2026-27 projected (${fmtPolicy(school.announced_2026_27_test_policy)})`
+        ? `2026-27 projected (${fmtPolicy(school.announced_2026_27_test_policy || school.cycles[school.latest_verified_cycle]?.test_policy)})`
         : `${school.latest_verified_cycle} (${fmtPolicy(school.cycles[school.latest_verified_cycle]?.test_policy)})`;
 
     gridEl.innerHTML = "";

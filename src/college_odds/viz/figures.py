@@ -763,7 +763,7 @@ def plot_uc_calibration(uc_val_dict: Mapping[str, Any]) -> plt.Figure:
     fig.text(
         0.04,
         0.08,
-        "Scope note: Official UCOP Froshdashboard exports publish marginal residency='all' tables (4.7%–8.4% below CDS on 8 complete campus-cycles; −12.0%/−5.8% UCSD 2023-24), NOT 2D residency × GPA cross-tabs.",
+        "Scope note: Official UCOP Froshdashboard exports publish marginal residency='all' tables (apps 4.7%–6.3% / admits 3.0%–8.4% below CDS on 8 complete campus-cycles; −12.0%/−5.8% UCSD 2023-24), NOT 2D residency × GPA cross-tabs.",
         fontsize=7.5,
         color=PALETTE["muted"],
     )

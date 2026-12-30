@@ -63,15 +63,15 @@ def _extract_residency_shares(
         arr /= float(arr.sum())
         return float(arr[0]), float(arr[1]), float(arr[2])
 
+    latest_cy = meta.get("latest_verified_cycle")
+    fallback_label = f"cds_{latest_cy}_shares" if latest_cy else "cds_latest_shares"
     for label, candidate in (
         (f"cds_{cycle_year}_shares", _from_dict(c_meta.get("residency_shares"))),
         (f"cds_{cycle_year}_counts", _from_counts(c_meta.get("residency_counts"))),
-        ("cds_latest_shares", _from_dict(meta.get("residency_shares"))),
+        (fallback_label, _from_dict(meta.get("residency_shares"))),
     ):
         if candidate is not None:
             return candidate, label
-
-    latest_cy = meta.get("latest_verified_cycle")
     if latest_cy and latest_cy in cycles_map:
         candidate = _from_counts(cycles_map[latest_cy].get("residency_counts"))
         if candidate is not None:
@@ -277,11 +277,15 @@ def evaluate_uc_validation(
             base["applicant_weighted_coverage_90"] = None
         summary_by_boost[rb_key] = base
 
-    best_rb_key = min(
-        (k for k, v in summary_by_boost.items() if v["mae"] is not None),
-        key=lambda k: float(summary_by_boost[k]["mae"]),
-    )
-    best_rigor_boost = float(best_rb_key)
+    valid_boost_keys = [k for k, v in summary_by_boost.items() if v["mae"] is not None]
+    if valid_boost_keys:
+        best_rb_key = min(
+            valid_boost_keys,
+            key=lambda k: float(summary_by_boost[k]["mae"]),
+        )
+        best_rigor_boost: float | None = float(best_rb_key)
+    else:
+        best_rigor_boost = None
 
     return {
         "metadata": {

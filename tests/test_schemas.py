@@ -314,3 +314,19 @@ def test_counts_pair_rejects_admitted_gt_applied():
 
     with pytest.raises(ValidationError):
         CountsPair(applied=10, admitted=-1)
+
+
+def test_uc_validation_row_rejects_invalid_source_url():
+    for bad_url in ("", "ftp://example.edu/uc.csv", "https://", "relative/path.csv"):
+        with pytest.raises(ValidationError):
+            UCGpaBandRow(
+                campus_slug="ucla",
+                cycle_year="2025-26",
+                residency="all",
+                gpa_band_low=4.0,
+                gpa_band_high=4.4,
+                applicants=100,
+                admits=20,
+                gpa_scale="weighted_capped_uc",
+                source_url=bad_url,
+            )

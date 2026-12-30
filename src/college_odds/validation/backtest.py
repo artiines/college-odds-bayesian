@@ -94,7 +94,7 @@ def run_loo_year_backtest(
     policy_col = _resolve_policy_col(school_cycles_df)
 
     train_df = school_cycles_df[
-        school_cycles_df["cycle_year"].astype(str) != holdout_year
+        school_cycles_df["cycle_year"].astype(str) < holdout_year
     ].copy()
     holdout_df = school_cycles_df[
         school_cycles_df["cycle_year"].astype(str) == holdout_year

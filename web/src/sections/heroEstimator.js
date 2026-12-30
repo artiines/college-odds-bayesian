@@ -309,6 +309,9 @@ export function mountHeroEstimator({ root, data, getState, updateState, onInspec
 
   function render(state) {
     const { profile, scoreMode, selectedSlug } = state;
+  const latestCycles = [...new Set(schools.map((s) => s.latest_verified_cycle).filter(Boolean))].sort();
+  const latestCycleLabel =
+    latestCycles.length === 1 ? `Verified ${latestCycles[0]} CDS` : `Verified CDS (${latestCycles[0]}–${latestCycles.at(-1)})`;
 
     // Sync controls without clobbering active typing
     if (document.activeElement !== gpaInput) {
@@ -332,7 +335,7 @@ export function mountHeroEstimator({ root, data, getState, updateState, onInspec
       cycleHint.textContent =
         profile.cycle === "2026-27_forecast"
           ? "Projected + cycle drift"
-          : "Verified 2025-26 CDS";
+          : latestCycleLabel;
     }
 
     if (scoreMode === "omit") {

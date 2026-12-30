@@ -258,7 +258,8 @@ def test_ppc_residuals_sorted_largest_abs_error_first() -> None:
     ]
     assert blind_sub == []
 
-    # Verify exact Bayes pct_submitting formula matches manual computation on priv-opt 2023-24.
+    # Verify optional policy code and Bayes/eta_m0 metadata markers are recorded
+    # (exact numeric Bayes logp parity is covered in tests/test_model.py).
     assert data.policy_code[0, 0] == POLICY_TO_CODE["optional"]
     assert ppc["metadata"]["pct_submitting_formula"].startswith("exact Bayes")
     assert ppc["metadata"]["eta_m0_formula"].startswith("alpha + beta_gpa")

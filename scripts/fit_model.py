@@ -175,10 +175,10 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--data-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--artifacts-dir", type=Path, default=Path("artifacts"))
     parser.add_argument("--web-data-dir", type=Path, default=Path("web/public/data"))
-    parser.add_argument("--baseline-draws", type=int, default=500)
-    parser.add_argument("--baseline-tune", type=int, default=500)
-    parser.add_argument("--oat-draws", type=int, default=350)
-    parser.add_argument("--oat-tune", type=int, default=350)
+    parser.add_argument("--baseline-draws", type=int, default=700)
+    parser.add_argument("--baseline-tune", type=int, default=800)
+    parser.add_argument("--oat-draws", type=int, default=550)
+    parser.add_argument("--oat-tune", type=int, default=650)
     parser.add_argument("--chains", type=int, default=2)
     parser.add_argument("--target-accept", type=float, default=0.95)
     parser.add_argument("--n-quad", type=int, default=11)
@@ -246,6 +246,12 @@ def main() -> None:
     )
 
     wall_elapsed = time.perf_counter() - wall_start
+    diag_out_path = args.artifacts_dir / "diagnostics.json"
+    if args.export_only and diag_out_path.exists():
+        prev_diag = json.loads(diag_out_path.read_text(encoding="utf-8"))
+        wall_elapsed = float(prev_diag.get("wall_seconds", wall_elapsed))
+    if isinstance(export_report.get("out_dir"), str):
+        export_report["out_dir"] = export_report["out_dir"].replace("\\", "/")
     combined_diagnostics = {
         "wall_seconds": round(wall_elapsed, 2),
         "n_schools": data.S,
@@ -255,7 +261,7 @@ def main() -> None:
         "configs": diagnostics_by_config,
         "web_export": export_report,
     }
-    (args.artifacts_dir / "diagnostics.json").write_text(
+    diag_out_path.write_text(
         json.dumps(combined_diagnostics, indent=2) + "\n",
         encoding="utf-8",
     )

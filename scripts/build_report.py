@@ -585,7 +585,13 @@ def _build_index_html() -> Path:
 def main() -> int:
     quarto_bin = shutil.which("quarto")
     if quarto_bin:
-        print(f"Found quarto at {quarto_bin}; running quarto render...")
+        print(f"Found quarto at {quarto_bin}; rendering figures and running quarto render...")
+        DIST_DIR.mkdir(parents=True, exist_ok=True)
+        _render_figures()
+        report_assets = REPORT_DIR / "assets"
+        if report_assets.exists():
+            shutil.rmtree(report_assets)
+        shutil.copytree(DIST_DIR / "assets", report_assets)
         subprocess.run([quarto_bin, "render", str(REPORT_DIR)], check=True)
         print(f"Quarto build complete: {DIST_DIR / 'index.html'}")
         return 0

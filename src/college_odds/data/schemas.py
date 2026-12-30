@@ -268,4 +268,7 @@ class UCGpaBandRow(BaseModel):
             raise ValueError(
                 f"admits ({self.admits}) cannot exceed applicants ({self.applicants})"
             )
+        url = self.source_url.strip()
+        if not (url.startswith("http://") or url.startswith("https://")) or len(url.split("://", 1)[1]) == 0:
+            raise ValueError("UCGpaBandRow.source_url must be a valid http:// or https:// URL")
         return self
