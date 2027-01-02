@@ -101,3 +101,7 @@ npm run build    # static production bundle in web/dist/
 1. **Add institution metadata & CDS disclosures:** Append 35 rows to `data/raw/cds/schools_registry.csv` (with verified IPEDS `unitid`, `control`, `offers_ed`, `offers_ea`, `announced_2026_27_test_policy`) and create matching `data/raw/cds/schools/<slug>.yaml` files following the existing schema (tag every `source_type` honestly and leave unknown `gpa_basis` masked).
 2. **Refresh Scorecard cohort match & rebuild tables:** Run `.\.venv\Scripts\python scripts/fetch_scorecard.py --from-local-all --registry data/raw/cds/schools_registry.csv` followed by `.\.venv\Scripts\python scripts/build_dataset.py` to regenerate `data/processed/*.parquet` and `data_audit.json`.
 3. **Refit, re-validate, and rebuild companion outputs:** Run `scripts/fit_model.py`, `scripts/run_validation.py`, re-execute the three notebooks, and run `scripts/build_report.py`. (Consider increasing `chains=4`, `tune>=1500`, and adding a tighter test-blind `mu_gpa`/`beta_gpa` reparameterization before fitting 50 schools.)
+
+## License
+
+Code, modeling scripts, and web UI are released under the [MIT License](LICENSE) © 2027 Artur Sahakyan. Underlying public datasets (U.S. Department of Education College Scorecard, institutional Common Data Sets, and UCOP disclosures) remain governed by their respective source terms and attributions.
